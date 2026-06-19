@@ -43,6 +43,7 @@ const OrderDetailPage       = lazy(() => import('@/pages/customer/OrderDetailPag
 const WishlistPage          = lazy(() => import('@/pages/customer/WishlistPage'))
 const ProfilePage           = lazy(() => import('@/pages/customer/ProfilePage'))
 const AddressesPage         = lazy(() => import('@/pages/customer/AddressesPage'))
+const ReviewsPage           = lazy(() => import('@/pages/customer/ReviewsPage'))
 
 // ─── Public pages (lazy) ─────────────────────────────────────────────────────
 const HomePage             = lazy(() => import('@/pages/public/HomePage'))
@@ -118,6 +119,7 @@ export function AppRouter() {
         <Route path="wishlist"       element={<Wrap><WishlistPage /></Wrap>} />
         <Route path="profile"        element={<Wrap><ProfilePage /></Wrap>} />
         <Route path="addresses"      element={<Wrap><AddressesPage /></Wrap>} />
+        <Route path="reviews"        element={<Wrap><ReviewsPage /></Wrap>} />
       </Route>
 
       {/* ── Fallback ── */}
