@@ -1,7 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { MdShoppingCart, MdArrowForward, MdLocalOffer } from 'react-icons/md'
-import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -10,6 +9,12 @@ import { useCart } from '@/hooks/useCart'
 import { CartItemRow } from '@/components/customer/Cart/CartItemRow'
 import { formatCurrency } from '@/lib/formatters'
 
+/**
+ * Full-page shopping cart view (as opposed to the slide-out CartDrawer).
+ * Lists every cart item with quantity controls, lets the customer apply
+ * a coupon code, shows the order summary breakdown, and proceeds to
+ * /customer/checkout.
+ */
 export default function CartPage() {
   const navigate = useNavigate()
   const { cart, isLoading, applyCoupon, isApplyingCoupon, removeCoupon } = useCart()
@@ -60,7 +65,9 @@ export default function CartPage() {
             {cart.couponCode ? (
               <div className="flex items-center justify-between bg-success-50 border border-success-200 rounded-xl px-3 py-2.5">
                 <span className="text-sm font-medium text-success-700">{cart.couponCode} applied</span>
-                <button onClick={() => removeCoupon()} className="text-xs text-success-600 hover:text-success-800 font-medium">Remove</button>
+                <button onClick={() => removeCoupon()} className="text-xs text-success-600 hover:text-success-800 font-medium">
+                  Remove
+                </button>
               </div>
             ) : (
               <div className="flex gap-2">
@@ -70,7 +77,9 @@ export default function CartPage() {
                   onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                   className="flex-1"
                 />
-                <Button size="sm" variant="outline" loading={isApplyingCoupon} onClick={handleApplyCoupon}>Apply</Button>
+                <Button size="sm" variant="outline" loading={isApplyingCoupon} onClick={handleApplyCoupon}>
+                  Apply
+                </Button>
               </div>
             )}
           </div>
@@ -80,28 +89,45 @@ export default function CartPage() {
             <h3 className="text-sm font-semibold text-secondary-900 mb-4">Order Summary</h3>
             <div className="space-y-2">
               <div className="flex justify-between text-sm text-secondary-600">
-                <span>Subtotal ({cart.totalItems} items)</span><span>{formatCurrency(cart.subtotal)}</span>
+                <span>Subtotal ({cart.totalItems} items)</span>
+                <span>{formatCurrency(cart.subtotal)}</span>
               </div>
               <div className="flex justify-between text-sm text-secondary-600">
                 <span>Delivery Charges</span>
-                <span>{cart.totalDeliveryCharge === 0 ? <span className="text-success-600">FREE</span> : formatCurrency(cart.totalDeliveryCharge)}</span>
+                <span>
+                  {cart.totalDeliveryCharge === 0 ? (
+                    <span className="text-success-600">FREE</span>
+                  ) : (
+                    formatCurrency(cart.totalDeliveryCharge)
+                  )}
+                </span>
               </div>
               {cart.totalDiscount > 0 && (
                 <div className="flex justify-between text-sm text-success-600">
-                  <span>Discount</span><span>- {formatCurrency(cart.totalDiscount)}</span>
+                  <span>Discount</span>
+                  <span>- {formatCurrency(cart.totalDiscount)}</span>
                 </div>
               )}
               {cart.couponDiscount && cart.couponDiscount > 0 && (
                 <div className="flex justify-between text-sm text-success-600">
-                  <span>Coupon Discount</span><span>- {formatCurrency(cart.couponDiscount)}</span>
+                  <span>Coupon Discount</span>
+                  <span>- {formatCurrency(cart.couponDiscount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-lg font-bold text-secondary-900 pt-3 border-t border-secondary-200">
-                <span>Total</span><span>{formatCurrency(cart.totalAmount)}</span>
+                <span>Total</span>
+                <span>{formatCurrency(cart.totalAmount)}</span>
               </div>
             </div>
 
-            <Button fullWidth size="lg" className="mt-5" icon={<MdArrowForward size={18} />} iconPosition="right" onClick={() => navigate('/customer/checkout')}>
+            <Button
+              fullWidth
+              size="lg"
+              className="mt-5"
+              icon={<MdArrowForward size={18} />}
+              iconPosition="right"
+              onClick={() => navigate('/customer/checkout')}
+            >
               Proceed to Checkout
             </Button>
 
