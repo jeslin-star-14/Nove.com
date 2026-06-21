@@ -7,7 +7,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { formatCurrency } from '@/lib/formatters'
-import { CartItemRow } from './CartItemRow'
+import { CartItemRow } from './CartItem'
 import { MdShoppingCart } from 'react-icons/md'
 
 interface CartDrawerProps {
