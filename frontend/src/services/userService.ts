@@ -1,48 +1,46 @@
-import apiClient from '@/lib/axios'
-import type { ApiResponse, PagedResponse, FilterParams } from '@/types/api.types'
-import type { SubscriptionPlan, SellerSubscription, SubscriptionPlanRequest } from '@/types/subscription.types'
+import apiClient, { uploadClient } from '@/lib/axios'
+import type { ApiResponse } from '@/types/api.types'
+import type { Address, AddressRequest, UpdateProfileRequest } from '@/types/user.types'
+import type { AuthUser } from '@/types/auth.types'
 
-export const subscriptionService = {
-  // ─── Seller ───────────────────────────────────────────────────────────────
-  getMySubscription: () =>
-    apiClient.get<ApiResponse<SellerSubscription>>('/seller/subscriptions/current'),
+export const userService = {
+  getProfile: () =>
+    apiClient.get<ApiResponse<AuthUser>>('/customer/profile'),
 
-  getSubscriptionHistory: (params?: FilterParams) =>
-    apiClient.get<ApiResponse<PagedResponse<SellerSubscription>>>('/seller/subscriptions/history', { params }),
+  updateProfile: (data: UpdateProfileRequest) =>
+    apiClient.put<ApiResponse<AuthUser>>('/customer/profile', data),
 
-  getAvailablePlans: () =>
-    apiClient.get<ApiResponse<SubscriptionPlan[]>>('/seller/subscriptions/plans'),
-
-  // ─── Admin ────────────────────────────────────────────────────────────────
-  getAllPlans: () =>
-    apiClient.get<ApiResponse<SubscriptionPlan[]>>('/admin/subscriptions/plans'),
-
-  createPlan: (data: SubscriptionPlanRequest) =>
-    apiClient.post<ApiResponse<SubscriptionPlan>>('/admin/subscriptions/plans', data),
-
-  updatePlan: (id: string, data: Partial<SubscriptionPlanRequest>) =>
-    apiClient.put<ApiResponse<SubscriptionPlan>>(`/admin/subscriptions/plans/${id}`, data),
-
-  deletePlan: (id: string) =>
-    apiClient.delete<ApiResponse>(`/admin/subscriptions/plans/${id}`),
-
-  getAllSellerSubscriptions: (params?: FilterParams) =>
-    apiClient.get<ApiResponse<PagedResponse<SellerSubscription>>>('/admin/subscriptions', { params }),
-
-  waiveSubscription: (sellerId: string, reason: string) =>
-    apiClient.patch<ApiResponse<SellerSubscription>>(
-      `/admin/subscriptions/sellers/${sellerId}/waive`,
-      { reason },
-    ),
-
-  extendSubscription: (sellerId: string, months: number) =>
-    apiClient.patch<ApiResponse<SellerSubscription>>(
-      `/admin/subscriptions/sellers/${sellerId}/extend`,
-      { months },
-    ),
-
-  getExpiringSubscriptions: (days = 7) =>
-    apiClient.get<ApiResponse<SellerSubscription[]>>('/admin/subscriptions/expiring', {
-      params: { days },
+  uploadAvatar: (formData: FormData) =>
+    uploadClient.post<ApiResponse<{ url: string }>>('/customer/profile/avatar', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
     }),
+
+  // ─── Addresses ────────────────────────────────────────────────────────────
+  getAddresses: () =>
+    apiClient.get<ApiResponse<Address[]>>('/customer/addresses'),
+
+  createAddress: (data: AddressRequest) =>
+    apiClient.post<ApiResponse<Address>>('/customer/addresses', data),
+
+  updateAddress: (id: string, data: AddressRequest) =>
+    apiClient.put<ApiResponse<Address>>(`/customer/addresses/${id}`, data),
+
+  deleteAddress: (id: string) =>
+    apiClient.delete<ApiResponse>(`/customer/addresses/${id}`),
+
+  setDefaultAddress: (id: string) =>
+    apiClient.patch<ApiResponse<Address>>(`/customer/addresses/${id}/default`),
+
+  // ─── Wishlist ─────────────────────────────────────────────────────────────
+  getWishlist: () =>
+    apiClient.get<ApiResponse<any[]>>('/customer/wishlist'),
+
+  addToWishlist: (productId: string) =>
+    apiClient.post<ApiResponse>(`/customer/wishlist/${productId}`),
+
+  removeFromWishlist: (productId: string) =>
+    apiClient.delete<ApiResponse>(`/customer/wishlist/${productId}`),
+
+  isInWishlist: (productId: string) =>
+    apiClient.get<ApiResponse<{ inWishlist: boolean }>>(`/customer/wishlist/${productId}/check`),
 }
