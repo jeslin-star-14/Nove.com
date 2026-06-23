@@ -1,5 +1,5 @@
-export const APP_NAME = 'FashionHub'
-export const APP_TAGLINE = "India's Premier Fashion Marketplace"
+export const APP_NAME = 'CADENCE'
+export const APP_TAGLINE = 'Curated Fashion, In Step With You'
 
 export const ROLES = {
   ADMIN: 'ROLE_SUPER_ADMIN',

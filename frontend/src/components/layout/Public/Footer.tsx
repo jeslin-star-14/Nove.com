@@ -15,7 +15,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center">
-                <span className="text-white font-bold text-sm">F</span>
+                <span className="text-white font-bold text-sm font-display">C</span>
               </div>
               <span className="font-display font-bold text-white text-xl">{APP_NAME}</span>
             </div>
@@ -79,7 +79,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5">
                 <MdEmail size={16} className="text-primary-400 mt-0.5 shrink-0" />
-                <span className="text-sm text-secondary-400">support@fashionhub.com</span>
+                <span className="text-sm text-secondary-400">support@cadence.com</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MdPhone size={16} className="text-primary-400 mt-0.5 shrink-0" />

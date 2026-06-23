@@ -1,8 +1,8 @@
 {
-  "name": "fashionhub-frontend",
+  "name": "cadence-frontend",
   "private": true,
   "version": "1.0.0",
-  "description": "FashionHub - Enterprise Multi-Vendor Fashion E-Commerce Marketplace",
+  "description": "CADENCE - Curated Multi-Vendor Fashion Marketplace",
   "type": "module",
   "scripts": {
     "dev": "vite",
