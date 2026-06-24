@@ -13,11 +13,15 @@
   }
 
   body {
-    @apply font-sans text-secondary-900 bg-secondary-50;
+    @apply font-sans text-ink bg-paper transition-colors duration-300;
     font-feature-settings: "cv02","cv03","cv04","cv11";
   }
 
-  h1,h2,h3,h4,h5,h6 { @apply font-semibold tracking-tight; }
+  .dark body {
+    @apply text-paper bg-primary-950;
+  }
+
+  h1,h2,h3,h4,h5,h6 { @apply font-display font-semibold tracking-tight; }
   p { @apply leading-relaxed; }
 
   input[type="number"]::-webkit-inner-spin-button,
@@ -29,7 +33,9 @@
   ::-webkit-scrollbar-thumb  { @apply bg-secondary-200 rounded-full; }
   ::-webkit-scrollbar-thumb:hover { @apply bg-secondary-300; }
 
-  ::selection { @apply bg-primary-100 text-primary-900; }
+  ::selection { @apply bg-accent-200 text-primary-900; }
+
+  :focus-visible { @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-paper; }
 }
 
 @layer components {
@@ -47,6 +53,65 @@
   @keyframes pageEnter {
     from { opacity: 0; transform: translateY(6px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /*
+   * Signature element: the stitch divider.
+   * A running-stitch line stands in for the brand's plain <hr> —
+   * the single motif borrowed from garment construction that recurs
+   * across the site (section breaks, card seams, tag edges).
+   */
+  .stitch-divider {
+    position: relative;
+    height: 1px;
+    background-image: repeating-linear-gradient(
+      to right,
+      theme('colors.accent.400') 0,
+      theme('colors.accent.400') 5px,
+      transparent 5px,
+      transparent 11px
+    );
+  }
+  .dark .stitch-divider {
+    background-image: repeating-linear-gradient(
+      to right,
+      theme('colors.accent.500') 0,
+      theme('colors.accent.500') 5px,
+      transparent 5px,
+      transparent 11px
+    );
+  }
+
+  /*
+   * Garment tag: the card primitive used for products, plans, and
+   * summary blocks. A punched hole + dashed inner seam recalls a
+   * swing tag pinned to a finished garment.
+   */
+  .garment-tag {
+    @apply relative bg-paper-card border border-ink/10 rounded-2xl;
+  }
+  .dark .garment-tag {
+    @apply bg-primary-900/40 border-paper/10;
+  }
+  .garment-tag::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: theme('colors.paper.DEFAULT');
+    border: 1.5px solid theme('colors.ink.DEFAULT' / 18%);
+  }
+  .dark .garment-tag::before {
+    background: theme('colors.primary.950');
+    border-color: theme('colors.paper.DEFAULT' / 18%);
+  }
+
+  /* Price set in the data face, like a printed tag rather than ad copy */
+  .price-tag {
+    @apply font-mono tabular-nums tracking-tight;
   }
 }
 
