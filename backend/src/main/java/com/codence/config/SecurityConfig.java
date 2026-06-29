@@ -1,0 +1,120 @@
+package com.cadence.config;
+
+import com.cadence.security.CustomAccessDeniedHandler;
+import com.cadence.security.CustomAuthenticationEntryPoint;
+import com.cadence.security.filter.JwtAuthenticationFilter;
+import com.cadence.security.filter.RateLimitingFilter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfigurationSource;
+
+/**
+ * Central Spring Security configuration for the Cadence platform.
+ *
+ * <p>Defines the HTTP security filter chain, wires the custom JWT
+ * authentication filter ahead of Spring's default username/password
+ * filter, and declares URL-pattern-based authorization rules for the
+ * three platform roles: {@code ROLE_SUPER_ADMIN}, {@code ROLE_SELLER},
+ * and {@code ROLE_CUSTOMER}.
+ *
+ * <p>Method-level security ({@code @PreAuthorize}) is also enabled via
+ * {@link EnableMethodSecurity} so individual service/controller methods
+ * can further restrict access beyond the coarse URL-pattern rules below.
+ */
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final UserDetailsService userDetailsService;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final RateLimitingFilter rateLimitingFilter;
+    private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+    private final CustomAccessDeniedHandler accessDeniedHandler;
+    private final CorsConfigurationSource corsConfigurationSource;
+
+    /**
+     * BCrypt is used for password hashing platform-wide, per the
+     * security requirements. Cost factor 12 balances hashing security
+     * against authentication latency under load.
+     */
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12);
+    }
+
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder());
+        return provider;
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            // Stateless REST API: disable CSRF (mitigated instead by JWT + SameSite cookies where used)
+            .csrf(csrf -> csrf.disable())
+            .cors(cors -> cors.configurationSource(corsConfigurationSource))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+            .exceptionHandling(handler -> handler
+                .authenticationEntryPoint(authenticationEntryPoint)
+                .accessDeniedHandler(accessDeniedHandler))
+
+            .authorizeHttpRequests(auth -> auth
+                // ── Public endpoints ──────────────────────────────────────
+                .requestMatchers(
+                    "/auth/**",
+                    "/public/**",
+                    "/products/**",
+                    "/actuator/health",
+                    "/actuator/info"
+                ).permitAll()
+
+                // ── Super Admin only ──────────────────────────────────────
+                .requestMatchers("/admin/**").hasRole("SUPER_ADMIN")
+
+                // ── Seller only ───────────────────────────────────────────
+                .requestMatchers("/seller/**").hasRole("SELLER")
+
+                // ── Customer only ─────────────────────────────────────────
+                .requestMatchers("/customer/**").hasRole("CUSTOMER")
+
+                // ── Shared authenticated endpoints (notifications, files) ─
+                .requestMatchers("/notifications/**", "/files/**").authenticated()
+
+                // ── Razorpay webhook (verified via signature, not JWT) ────
+                .requestMatchers("/webhooks/**").permitAll()
+
+                .anyRequest().authenticated())
+
+            .authenticationProvider(authenticationProvider())
+
+            // Rate limiting runs first to shed abusive traffic before JWT parsing
+            .addFilterBefore(rateLimitingFilter, UsernamePasswordAuthenticationFilter.class)
+            .addFilterAfter(jwtAuthenticationFilter, RateLimitingFilter.class);
+
+        return http.build();
+    }
+}

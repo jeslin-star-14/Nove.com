@@ -1,0 +1,156 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: always
+    include-binding-errors: always
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript
+
+spring:
+  application:
+    name: cadence-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cadence}
+    username: ${DB_USERNAME:cadence}
+    password: ${DB_PASSWORD:cadence_secret}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      pool-name: CadenceHikariPool
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 25
+          fetch_size: 100
+        order_inserts: true
+        order_updates: true
+        generate_statistics: false
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:noreply@cadence.com}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  cache:
+    type: simple
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+  jackson:
+    default-property-inclusion: non_null
+    date-format: yyyy-MM-dd'T'HH:mm:ss
+
+# ─── JWT Configuration ────────────────────────────────────────────────────────
+jwt:
+  secret: ${JWT_SECRET:cadence-super-secure-jwt-signing-key-change-this-in-production-256-bit-minimum}
+  access-token-expiry: 86400000       # 24 hours in milliseconds
+  refresh-token-expiry: 604800000     # 7 days in milliseconds
+  issuer: cadence-marketplace
+
+# ─── AWS S3 Configuration (product images & seller documents) ───────────────
+aws:
+  access-key: ${AWS_ACCESS_KEY:}
+  secret-key: ${AWS_SECRET_KEY:}
+  region: ${AWS_REGION:ap-south-1}
+  s3:
+    bucket: ${AWS_S3_BUCKET:cadence-assets}
+    endpoint: ${AWS_S3_ENDPOINT:}   # set for MinIO or other S3-compatible storage; blank = real AWS
+
+# ─── Razorpay Configuration ───────────────────────────────────────────────────
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+
+# ─── Application-specific settings ───────────────────────────────────────────
+app:
+  name: CADENCE
+  base-url: ${APP_BASE_URL:http://localhost:3000}
+  api-url: ${API_BASE_URL:http://localhost:8080/api}
+  admin-email: ${ADMIN_EMAIL:admin@cadence.com}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+  subscription:
+    default-monthly-price: 999.00
+    grace-period-days: 7
+    reminder-days: 7,3,1
+
+  upload:
+    max-images-per-product: 6
+    allowed-image-types: image/jpeg,image/png,image/webp
+    allowed-doc-types: application/pdf,image/jpeg,image/png
+    max-file-size-mb: 10
+
+  security:
+    max-login-attempts: 5
+    login-lockout-minutes: 15
+    password-reset-expiry-minutes: 30
+    email-verification-expiry-hours: 24
+    rate-limit:
+      requests-per-minute: 100
+      auth-requests-per-minute: 10
+
+# ─── Logging ──────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.cadence: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/cadence.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+
+# ─── Actuator (health checks for Docker/load balancer) ───────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
