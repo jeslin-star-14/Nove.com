@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Renewal Reminder</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .warning-icon {
+            text-align: center;
+            font-size: 60px;
+            color: #f59e0b;
+            margin: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .button:hover {
+            background: #5568d3;
+        }
+        .info-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .plan-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nove.com</h1>
+        </div>
+        <div class="content">
+            <div class="warning-icon">⏰</div>
+            <h2 style="color: #f59e0b; text-align: center;">Subscription Renewal Reminder</h2>
+            <p>Dear <strong>${sellerName}</strong>,</p>
+            <p>This is a friendly reminder that your subscription is expiring soon!</p>
+            
+            <div class="info-box">
+                <strong>Expiry Date:</strong> ${expiryDate}<br>
+                <strong>Days Remaining:</strong> ${daysRemaining} days
+            </div>
+            
+            <div class="plan-details">
+                <h3 style="margin-top: 0;">Current Plan Details:</h3>
+                <strong>Plan:</strong> ${planName}<br>
+                <strong>Price:</strong> ₹${planPrice}<br>
+                <strong>Billing Cycle:</strong> ${billingCycle}<br>
+                <strong>Auto-Renewal:</strong> ${autoRenewal}
+            </div>
+            
+            <p>To ensure uninterrupted service and continue selling on Nove.com, please renew your subscription before it expires.</p>
+            
+            <div style="text-align: center;">
+                <a href="${renewalUrl}" class="button">Renew Subscription</a>
+            </div>
+            
+            <h3>What happens if you don't renew?</h3>
+            <ul>
+                <li>Your products will be hidden from the marketplace</li>
+                <li>You won't be able to list new products</li>
+                <li>Your shop will be temporarily suspended</li>
+            </ul>
+            
+            <p>If you have any questions about your subscription, please contact our support team.</p>
+            
+            <p>Best regards,<br>The Nove.com Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Nove.com. All rights reserved.</p>
+            <p>This is an automated email, please do not reply.</p>
+        </div>
+    </div>
+</body>
+</html>
