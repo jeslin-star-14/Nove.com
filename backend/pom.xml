@@ -96,6 +96,12 @@
             <version>${bucket4j.version}</version>
         </dependency>
 
+        <!-- Caffeine Cache -->
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
+
         <!-- AWS S3 -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
