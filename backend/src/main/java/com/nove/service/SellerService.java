@@ -77,6 +77,20 @@ public class SellerService {
         return new SellerDashboardResponse();
     }
 
+    public boolean isEmailAvailable(String email) {
+        return !sellerProfileRepository.existsByUserEmail(email);
+    }
+
+    public SellerProfileResponse getPublicSellerProfile(Long sellerId) {
+        return getSellerById(sellerId);
+    }
+
+    public SellerProfileResponse getPublicSellerProfileBySlug(String slug) {
+        SellerProfile seller = sellerProfileRepository.findByShopSlug(slug)
+                .orElseThrow(() -> new BusinessException("Seller not found"));
+        return convertToProfileResponse(seller);
+    }
+
     private SellerSummaryResponse convertToSummary(SellerProfile seller) {
         return SellerSummaryResponse.builder()
                 .id(seller.getId())

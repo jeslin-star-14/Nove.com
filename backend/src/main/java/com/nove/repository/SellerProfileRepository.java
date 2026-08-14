@@ -30,4 +30,6 @@ public interface SellerProfileRepository extends JpaRepository<SellerProfile, Lo
     long countByStatus(SellerStatus status);
 
     long countByCreatedAtBetween(java.time.LocalDateTime start, java.time.LocalDateTime end);
+
+    boolean existsByUserEmail(String email);
 }

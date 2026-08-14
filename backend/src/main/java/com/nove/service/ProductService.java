@@ -58,7 +58,7 @@ public class ProductService {
         return new PagedResponse<>(
                 content,
                 productPage.getNumber(),
-                productPage.getPageSize(),
+                productPage.getSize(),
                 productPage.getTotalElements(),
                 productPage.getTotalPages(),
                 productPage.isLast()
@@ -124,17 +124,18 @@ public class ProductService {
                 .map(this::convertToResponse)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                productPage.getNumber(),
-                productPage.getPageSize(),
-                productPage.getTotalElements(),
-                productPage.getTotalPages(),
-                productPage.isLast()
-        );
+        return PagedResponse.of(productPage, content);
     }
 
     public PagedResponse<ProductResponse> getRelatedProducts(Long productId, int limit) {
-        return new PagedResponse<>(List.of(), 0, limit, 0L, 0, true);
+        return PagedResponse.of(Page.empty(), List.of());
+    }
+
+    public PagedResponse<ProductResponse> getProductsBySellerId(Long sellerId, org.springframework.data.domain.Pageable pageable) {
+        Page<Product> productPage = productRepository.findBySellerProfileId(sellerId, pageable);
+        List<ProductResponse> content = productPage.getContent().stream()
+                .map(this::convertToResponse)
+                .toList();
+        return PagedResponse.of(productPage, content);
     }
 }
