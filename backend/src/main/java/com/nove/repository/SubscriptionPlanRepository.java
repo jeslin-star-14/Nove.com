@@ -1,6 +1,6 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.SubscriptionPlan;
+import com.nove.entity.SubscriptionPlan;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;

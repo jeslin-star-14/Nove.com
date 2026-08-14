@@ -1,4 +1,4 @@
-package com.cadence.config;
+package com.nove.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,7 +9,7 @@ import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 
 /**
  * Thread-pool configuration for all {@code @Scheduled} tasks in the
- * Cadence platform.
+ * Nove platform.
  *
  * <p>Spring Boot's default scheduler uses a single-threaded executor,
  * which means one slow or blocked task (e.g. a database-heavy
@@ -18,7 +18,7 @@ import org.springframework.scheduling.config.ScheduledTaskRegistrar;
  * This configuration replaces that default with a fixed-size pool so
  * tasks are dispatched concurrently.
  *
- * <p>Cadence's scheduled tasks and their rough execution cadence:
+ * <p>Nove's scheduled tasks and their rough execution nove:
  * <ul>
  *   <li>{@code SubscriptionScheduler.checkExpiredSubscriptions}   — daily at 00:05</li>
  *   <li>{@code SubscriptionScheduler.sendSubscriptionReminders}   — daily at 09:00</li>
@@ -37,7 +37,7 @@ import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 public class SchedulerConfig implements SchedulingConfigurer {
 
     private static final int SCHEDULER_POOL_SIZE = 6;
-    private static final String THREAD_NAME_PREFIX = "cadence-scheduler-";
+    private static final String THREAD_NAME_PREFIX = "nove-scheduler-";
 
     @Override
     public void configureTasks(ScheduledTaskRegistrar registrar) {

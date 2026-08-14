@@ -1,11 +1,11 @@
-package com.cadence.controller.customer;
+package com.nove.controller.customer;
 
-import com.cadence.dto.request.ReviewRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.ReviewResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.ReviewService;
+import com.nove.dto.request.ReviewRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.ReviewResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.ReviewService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

@@ -1,4 +1,4 @@
-package com.cadence.config;
+package com.nove.config;
 
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;

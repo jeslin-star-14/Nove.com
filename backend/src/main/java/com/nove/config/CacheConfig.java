@@ -1,4 +1,4 @@
-package com.cadence.config;
+package com.nove.config;
 
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.springframework.boot.context.properties.ConfigurationProperties;

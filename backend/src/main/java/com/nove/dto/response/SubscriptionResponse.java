@@ -1,6 +1,6 @@
-package com.cadence.dto.response;
+package com.nove.dto.response;
 
-import com.cadence.entity.enums.SubscriptionStatus;
+import com.nove.entity.enums.SubscriptionStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

@@ -1,4 +1,4 @@
-package com.cadence.entity;
+package com.nove.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

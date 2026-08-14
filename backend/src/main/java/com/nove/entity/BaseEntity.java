@@ -1,4 +1,4 @@
-package com.cadence.entity;
+package com.nove.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 
 /**
  * Mapped superclass providing a surrogate primary key and full audit trail
- * (created/modified timestamps and actor) to every persistent entity in Cadence.
+ * (created/modified timestamps and actor) to every persistent entity in Nove.
  *
  * <p>Auditing is wired through {@code JpaAuditingConfig}'s {@code auditorProvider} bean, which
  * resolves {@link #createdBy} / {@link #updatedBy} from the current authenticated principal

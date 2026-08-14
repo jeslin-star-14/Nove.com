@@ -1,14 +1,14 @@
-package com.cadence.controller.seller;
+package com.nove.controller.seller;
 
-import com.cadence.dto.request.CreateProductRequest;
-import com.cadence.dto.request.UpdateProductRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.ProductDetailResponse;
-import com.cadence.dto.response.ProductResponse;
-import com.cadence.entity.enums.ProductStatus;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.ProductService;
+import com.nove.dto.request.CreateProductRequest;
+import com.nove.dto.request.UpdateProductRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.ProductDetailResponse;
+import com.nove.dto.response.ProductResponse;
+import com.nove.entity.enums.ProductStatus;
+import com.nove.security.SecurityUtils;
+import com.nove.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

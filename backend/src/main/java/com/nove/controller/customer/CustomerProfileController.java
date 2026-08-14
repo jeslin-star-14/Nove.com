@@ -1,11 +1,11 @@
-package com.cadence.controller.customer;
+package com.nove.controller.customer;
 
-import com.cadence.dto.request.ChangePasswordRequest;
-import com.cadence.dto.request.UpdateProfileRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.UserResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.UserService;
+import com.nove.dto.request.ChangePasswordRequest;
+import com.nove.dto.request.UpdateProfileRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.UserResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

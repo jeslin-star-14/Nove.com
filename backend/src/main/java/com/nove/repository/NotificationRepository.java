@@ -1,6 +1,6 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.Notification;
+import com.nove.entity.Notification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

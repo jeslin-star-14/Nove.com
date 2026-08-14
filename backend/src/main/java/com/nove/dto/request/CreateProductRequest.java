@@ -1,4 +1,4 @@
-package com.cadence.dto.request;
+package com.nove.dto.request;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;

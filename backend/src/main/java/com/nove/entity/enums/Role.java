@@ -1,7 +1,7 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
- * The three account types in Cadence's role-based access model. Mirrors the URL-level
+ * The three account types in Nove's role-based access model. Mirrors the URL-level
  * authorization groups enforced in {@code SecurityConfig} ({@code /api/admin/**},
  * {@code /api/seller/**}, {@code /api/customer/**}) and drives which {@code GrantedAuthority}
  * (e.g. {@code ROLE_ADMIN}) is attached to a {@code User}'s JWT claims by

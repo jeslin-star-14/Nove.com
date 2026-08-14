@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * The payment instrument used for a transaction, as reported by Razorpay in the payment

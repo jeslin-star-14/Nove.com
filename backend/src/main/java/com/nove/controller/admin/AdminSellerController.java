@@ -1,12 +1,12 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.common.PagedResponse;
-import com.cadence.dto.request.RejectSellerRequest;
-import com.cadence.dto.request.BlockSellerRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.SellerProfileResponse;
-import com.cadence.dto.response.SellerSummaryResponse;
-import com.cadence.service.SellerService;
+import com.nove.dto.common.PagedResponse;
+import com.nove.dto.request.RejectSellerRequest;
+import com.nove.dto.request.BlockSellerRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.SellerProfileResponse;
+import com.nove.dto.response.SellerSummaryResponse;
+import com.nove.service.SellerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;

@@ -1,11 +1,11 @@
-package com.cadence.controller.public_api;
+package com.nove.controller.public_api;
 
-import com.cadence.dto.common.FilterDto;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.ProductResponse;
-import com.cadence.dto.response.SellerProfileResponse;
-import com.cadence.service.SearchService;
+import com.nove.dto.common.FilterDto;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.ProductResponse;
+import com.nove.dto.response.SellerProfileResponse;
+import com.nove.service.SearchService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotBlank;

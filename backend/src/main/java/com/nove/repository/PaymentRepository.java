@@ -1,7 +1,7 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.Payment;
-import com.cadence.entity.enums.PaymentStatus;
+import com.nove.entity.Payment;
+import com.nove.entity.enums.PaymentStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

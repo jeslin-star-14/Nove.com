@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Billing lifecycle of a {@code SellerSubscription} against a {@code SubscriptionPlan}. Driven

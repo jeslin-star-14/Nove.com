@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Publication status of a {@code Product} listing, controlled by the seller via

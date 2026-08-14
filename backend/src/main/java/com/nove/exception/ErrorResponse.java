@@ -1,4 +1,4 @@
-package com.cadence.exception;
+package com.nove.exception;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;

@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Categorizes a {@code Notification} record so the frontend can route it to the right icon/tab

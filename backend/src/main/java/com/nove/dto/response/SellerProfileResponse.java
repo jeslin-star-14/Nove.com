@@ -1,7 +1,7 @@
-package com.cadence.dto.response;
+package com.nove.dto.response;
 
-import com.cadence.entity.enums.BusinessType;
-import com.cadence.entity.enums.SellerStatus;
+import com.nove.entity.enums.BusinessType;
+import com.nove.entity.enums.SellerStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

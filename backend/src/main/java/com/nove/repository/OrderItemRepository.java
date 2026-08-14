@@ -1,7 +1,7 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.OrderItem;
-import com.cadence.entity.enums.OrderStatus;
+import com.nove.entity.OrderItem;
+import com.nove.entity.enums.OrderStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -29,7 +29,7 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
 
     @Query("SELECT DISTINCT oi.order FROM OrderItem oi WHERE oi.sellerProfile.id = :sellerId " +
            "AND (:status IS NULL OR oi.itemStatus = :status)")
-    Page<com.cadence.entity.Order> findOrdersBySeller(
+    Page<com.nove.entity.Order> findOrdersBySeller(
             @Param("sellerId") Long sellerId, @Param("status") OrderStatus status, Pageable pageable);
 
     List<OrderItem> findByOrderId(Long orderId);

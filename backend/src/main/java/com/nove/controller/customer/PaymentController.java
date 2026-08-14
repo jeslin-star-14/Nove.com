@@ -1,10 +1,10 @@
-package com.cadence.controller.customer;
+package com.nove.controller.customer;
 
-import com.cadence.dto.request.PaymentVerifyRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PaymentResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.PaymentService;
+import com.nove.dto.request.PaymentVerifyRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PaymentResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.PaymentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -37,7 +37,7 @@ public class PaymentController {
     private final PaymentService paymentService;
 
     @PostMapping("/{orderId}/create")
-    @Operation(summary = "Create a Razorpay gateway order for a Cadence order, returning the id to open the checkout widget")
+    @Operation(summary = "Create a Razorpay gateway order for a Nove order, returning the id to open the checkout widget")
     public ResponseEntity<ApiResponse<PaymentResponse>> createPaymentOrder(@PathVariable Long orderId) {
         Long customerId = SecurityUtils.getCurrentUserId();
         PaymentResponse payment = paymentService.createRazorpayOrder(orderId, customerId);

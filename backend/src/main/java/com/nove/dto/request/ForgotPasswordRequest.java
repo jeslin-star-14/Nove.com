@@ -1,4 +1,4 @@
-package com.cadence.dto.request;
+package com.nove.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -10,21 +10,19 @@ import lombok.Setter;
 import lombok.ToString;
 
 /**
- * Credentials submitted to {@code AuthController#login}. Authenticated against the BCrypt hash
- * on {@code User#password}; a match issues a fresh access/refresh token pair.
+ * Initiates the forgot-password flow at {@code AuthController#forgotPassword}. The response is
+ * deliberately identical whether or not the email is registered — see the controller's
+ * account-enumeration note — so this DTO carries nothing beyond the email itself.
  */
 @Getter
 @Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(exclude = "password")
-public class LoginRequest {
+@ToString
+public class ForgotPasswordRequest {
 
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be a valid email address")
     private String email;
-
-    @NotBlank(message = "Password is required")
-    private String password;
 }

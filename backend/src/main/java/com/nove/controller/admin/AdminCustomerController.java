@@ -1,11 +1,11 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.common.PagedResponse;
-import com.cadence.dto.request.BlockCustomerRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.CustomerDetailResponse;
-import com.cadence.dto.response.CustomerSummaryResponse;
-import com.cadence.service.UserService;
+import com.nove.dto.common.PagedResponse;
+import com.nove.dto.request.BlockCustomerRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.CustomerDetailResponse;
+import com.nove.dto.response.CustomerSummaryResponse;
+import com.nove.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;

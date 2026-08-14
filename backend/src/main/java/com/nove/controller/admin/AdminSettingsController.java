@@ -1,8 +1,8 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.entity.PlatformSettings;
-import com.cadence.service.AdminService;
+import com.nove.dto.response.ApiResponse;
+import com.nove.entity.PlatformSettings;
+import com.nove.service.AdminService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

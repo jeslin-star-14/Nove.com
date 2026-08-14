@@ -1,7 +1,7 @@
-package com.cadence.dto.response;
+package com.nove.dto.response;
 
-import com.cadence.entity.enums.PaymentMethod;
-import com.cadence.entity.enums.PaymentStatus;
+import com.nove.entity.enums.PaymentMethod;
+import com.nove.entity.enums.PaymentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

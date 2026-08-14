@@ -1,8 +1,8 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.User;
-import com.cadence.entity.enums.Role;
-import com.cadence.entity.enums.UserStatus;
+import com.nove.entity.User;
+import com.nove.entity.enums.Role;
+import com.nove.entity.enums.UserStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;

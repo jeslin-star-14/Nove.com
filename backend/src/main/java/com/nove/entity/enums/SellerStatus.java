@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Onboarding and standing status for a {@code SellerProfile}, distinct from the underlying

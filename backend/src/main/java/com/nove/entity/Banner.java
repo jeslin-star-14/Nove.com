@@ -1,4 +1,4 @@
-package com.cadence.entity;
+package com.nove.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

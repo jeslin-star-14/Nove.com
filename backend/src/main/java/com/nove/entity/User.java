@@ -1,7 +1,7 @@
-package com.cadence.entity;
+package com.nove.entity;
 
-import com.cadence.entity.enums.Role;
-import com.cadence.entity.enums.UserStatus;
+import com.nove.entity.enums.Role;
+import com.nove.entity.enums.UserStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -17,7 +17,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 /**
- * The single authentication identity for every account type in Cadence — administrators,
+ * The single authentication identity for every account type in Nove — administrators,
  * sellers and customers alike — distinguished by {@link #role}. A {@code SELLER} user owns
  * exactly one {@link SellerProfile} holding their business-specific data; a {@code CUSTOMER}
  * user owns exactly one {@link Cart} and {@link Wishlist}. Password is always stored as a

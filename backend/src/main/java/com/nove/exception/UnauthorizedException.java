@@ -1,4 +1,4 @@
-package com.cadence.exception;
+package com.nove.exception;
 
 /**
  * Thrown when an authenticated caller is not permitted to perform the requested action —

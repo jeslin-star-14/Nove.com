@@ -1,10 +1,10 @@
-package com.cadence.controller.seller;
+package com.nove.controller.seller;
 
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.SubscriptionResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.SubscriptionService;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.SubscriptionResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.SubscriptionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ import java.util.List;
  *
  * <p>{@code subscribe} creates a Razorpay payment order for the plan's fee, mirroring the
  * customer checkout pattern: the subscription only activates once
- * {@link com.cadence.service.PaymentService} confirms the payment, not at the moment this
+ * {@link com.nove.service.PaymentService} confirms the payment, not at the moment this
  * endpoint is called. The plan catalog itself (creating/editing plans) is admin-only and lives
  * in {@code AdminSubscriptionController}; this controller only ever reads it.</p>
  */

@@ -1,10 +1,10 @@
-package com.cadence.controller.public_api;
+package com.nove.controller.public_api;
 
-import com.cadence.dto.request.SellerRegisterRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.SellerProfileResponse;
-import com.cadence.entity.enums.BusinessType;
-import com.cadence.service.SellerService;
+import com.nove.dto.request.SellerRegisterRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.SellerProfileResponse;
+import com.nove.entity.enums.BusinessType;
+import com.nove.service.SellerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

@@ -1,12 +1,12 @@
-package com.cadence.controller.seller;
+package com.nove.controller.seller;
 
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.OrderResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.ProductResponse;
-import com.cadence.dto.response.SellerDashboardResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.DashboardService;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.OrderResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.ProductResponse;
+import com.nove.dto.response.SellerDashboardResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.DashboardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
  * pending orders, this month's revenue, subscription status), plus quick-glance recent
  * activity and inventory alerts.
  *
- * <p>Deeper trend analysis and reporting live in {@link com.cadence.controller.seller.SellerAnalyticsController};
+ * <p>Deeper trend analysis and reporting live in {@link com.nove.controller.seller.SellerAnalyticsController};
  * this controller is intentionally limited to the at-a-glance figures a seller wants the moment
  * they log in.</p>
  */

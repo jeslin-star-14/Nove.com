@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Fulfillment lifecycle of an {@code Order} (and, per line item, the seller's portion of it —

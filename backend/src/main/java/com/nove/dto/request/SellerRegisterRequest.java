@@ -1,6 +1,6 @@
-package com.cadence.dto.request;
+package com.nove.dto.request;
 
-import com.cadence.entity.enums.BusinessType;
+import com.nove.entity.enums.BusinessType;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

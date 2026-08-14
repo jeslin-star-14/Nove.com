@@ -1,4 +1,4 @@
-package com.cadence.exception;
+package com.nove.exception;
 
 import lombok.Getter;
 

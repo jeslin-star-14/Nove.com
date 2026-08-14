@@ -1,7 +1,7 @@
-package com.cadence.dto.response;
+package com.nove.dto.response;
 
-import com.cadence.entity.enums.Role;
-import com.cadence.entity.enums.UserStatus;
+import com.nove.entity.enums.Role;
+import com.nove.entity.enums.UserStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

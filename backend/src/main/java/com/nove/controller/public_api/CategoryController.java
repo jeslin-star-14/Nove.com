@@ -1,11 +1,11 @@
-package com.cadence.controller.public_api;
+package com.nove.controller.public_api;
 
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.CategoryResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.ProductResponse;
-import com.cadence.service.CategoryService;
-import com.cadence.service.ProductService;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.CategoryResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.ProductResponse;
+import com.nove.service.CategoryService;
+import com.nove.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;

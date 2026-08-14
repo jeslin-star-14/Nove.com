@@ -1,6 +1,6 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.Wishlist;
+import com.nove.entity.Wishlist;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,9 +1,9 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.response.AdminDashboardStatsResponse;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PlatformAnalyticsResponse;
-import com.cadence.service.DashboardService;
+import com.nove.dto.response.AdminDashboardStatsResponse;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PlatformAnalyticsResponse;
+import com.nove.service.DashboardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +17,7 @@ import java.time.LocalDate;
  * the Super Admin dashboard.
  *
  * <p>All endpoints are restricted to {@code ROLE_SUPER_ADMIN} via the
- * URL pattern in {@link com.cadence.config.SecurityConfig} and
+ * URL pattern in {@link com.nove.config.SecurityConfig} and
  * additionally guarded by {@code @PreAuthorize} at the method level for
  * defence-in-depth.
  *

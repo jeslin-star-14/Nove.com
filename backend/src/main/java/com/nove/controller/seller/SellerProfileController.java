@@ -1,11 +1,11 @@
-package com.cadence.controller.seller;
+package com.nove.controller.seller;
 
-import com.cadence.dto.request.ChangePasswordRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.SellerProfileResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.SellerService;
-import com.cadence.service.UserService;
+import com.nove.dto.request.ChangePasswordRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.SellerProfileResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.SellerService;
+import com.nove.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -46,7 +46,7 @@ public class SellerProfileController {
     @PutMapping
     @Operation(summary = "Update storefront branding — shop name, description, logo/banner, contact details")
     public ResponseEntity<ApiResponse<SellerProfileResponse>> updateProfile(
-            @Valid @RequestBody com.cadence.dto.request.SellerRegisterRequest request) {
+            @Valid @RequestBody com.nove.dto.request.SellerRegisterRequest request) {
 
         Long sellerId = SecurityUtils.getCurrentUserId();
         SellerProfileResponse profile = sellerService.updateSellerProfile(sellerId, request);

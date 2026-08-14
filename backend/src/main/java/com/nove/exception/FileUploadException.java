@@ -1,4 +1,4 @@
-package com.cadence.exception;
+package com.nove.exception;
 
 /**
  * Thrown by {@code FileStorageServiceImpl} / {@code FileValidationUtils} when a file upload

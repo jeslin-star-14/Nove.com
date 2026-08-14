@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Status of a {@code Payment} record against the Razorpay gateway, tracked independently of

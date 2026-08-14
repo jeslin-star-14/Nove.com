@@ -1,11 +1,11 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.request.SubscriptionPlanRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.dto.response.SubscriptionResponse;
-import com.cadence.entity.enums.SubscriptionStatus;
-import com.cadence.service.SubscriptionService;
+import com.nove.dto.request.SubscriptionPlanRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.dto.response.SubscriptionResponse;
+import com.nove.entity.enums.SubscriptionStatus;
+import com.nove.service.SubscriptionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

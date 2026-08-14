@@ -1,9 +1,9 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.common.ReportDto;
-import com.cadence.dto.response.AnalyticsResponse;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.service.ReportService;
+import com.nove.dto.common.ReportDto;
+import com.nove.dto.response.AnalyticsResponse;
+import com.nove.dto.response.ApiResponse;
+import com.nove.service.ReportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -87,7 +87,7 @@ public class AdminReportController {
             @RequestParam(defaultValue = "CSV") String format) {
 
         byte[] fileBytes = reportService.exportReport(reportType, startDate, endDate, format);
-        String filename = "cadence-" + reportType.toLowerCase() + "-report."
+        String filename = "nove-" + reportType.toLowerCase() + "-report."
                 + (format.equalsIgnoreCase("PDF") ? "pdf" : "csv");
 
         MediaType mediaType = format.equalsIgnoreCase("PDF")

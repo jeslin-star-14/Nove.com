@@ -1,10 +1,10 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.request.BannerRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.BannerResponse;
-import com.cadence.dto.response.PagedResponse;
-import com.cadence.service.BannerService;
+import com.nove.dto.request.BannerRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.BannerResponse;
+import com.nove.dto.response.PagedResponse;
+import com.nove.service.BannerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

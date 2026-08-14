@@ -1,4 +1,4 @@
-package com.cadence.dto.common;
+package com.nove.dto.common;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,6 +1,6 @@
-package com.cadence.dto.response;
+package com.nove.dto.response;
 
-import com.cadence.entity.enums.NotificationType;
+import com.nove.entity.enums.NotificationType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

@@ -1,4 +1,4 @@
-package com.cadence.config;
+package com.nove.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,7 +12,7 @@ import java.util.Optional;
  * Supplies the currently authenticated user's identifier to Spring Data
  * JPA's auditing infrastructure, so entities annotated with
  * {@code @CreatedBy} / {@code @LastModifiedBy} are automatically
- * populated — used for {@link com.cadence.entity.AuditLog} attribution
+ * populated — used for {@link com.nove.entity.AuditLog} attribution
  * and administrative "approved by" / "blocked by" fields.
  */
 @Configuration

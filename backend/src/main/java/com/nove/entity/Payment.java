@@ -1,7 +1,7 @@
-package com.cadence.entity;
+package com.nove.entity;
 
-import com.cadence.entity.enums.PaymentMethod;
-import com.cadence.entity.enums.PaymentStatus;
+import com.nove.entity.enums.PaymentMethod;
+import com.nove.entity.enums.PaymentStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

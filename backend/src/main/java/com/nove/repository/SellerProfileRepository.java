@@ -1,7 +1,7 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.SellerProfile;
-import com.cadence.entity.enums.SellerStatus;
+import com.nove.entity.SellerProfile;
+import com.nove.entity.enums.SellerStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.cadence</groupId>
-    <artifactId>cadence-backend</artifactId>
+    <groupId>com.nove</groupId>
+    <artifactId>nove-backend</artifactId>
     <version>1.0.0</version>
-    <name>cadence-backend</name>
-    <description>Cadence — Multi-vendor fashion e-commerce marketplace backend</description>
+    <name>nove-backend</name>
+    <description>Nove — Multi-vendor fashion e-commerce marketplace backend</description>
 
     <properties>
         <java.version>21</java.version>

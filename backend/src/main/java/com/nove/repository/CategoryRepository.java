@@ -1,6 +1,6 @@
-package com.cadence.repository;
+package com.nove.repository;
 
-import com.cadence.entity.Category;
+import com.nove.entity.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

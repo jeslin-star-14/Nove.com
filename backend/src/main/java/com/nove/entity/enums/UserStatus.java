@@ -1,4 +1,4 @@
-package com.cadence.entity.enums;
+package com.nove.entity.enums;
 
 /**
  * Account-level lifecycle status for a {@code User}, independent of their {@link Role}.

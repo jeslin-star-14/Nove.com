@@ -1,6 +1,6 @@
-package com.cadence.entity;
+package com.nove.entity;
 
-import com.cadence.entity.enums.SubscriptionStatus;
+import com.nove.entity.enums.SubscriptionStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

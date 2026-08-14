@@ -1,4 +1,4 @@
-package com.cadence.config;
+package com.nove.config;
 
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
@@ -12,10 +12,10 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Bucket4j token-bucket rate limiting configuration for the Cadence API.
+ * Bucket4j token-bucket rate limiting configuration for the Nove API.
  *
  * <p>Rate limiting is enforced at the HTTP filter layer
- * ({@link com.cadence.security.filter.RateLimitingFilter}) before
+ * ({@link com.nove.security.filter.RateLimitingFilter}) before
  * Spring Security authenticates a request, so even unauthenticated
  * traffic that never reaches a controller is shed cleanly.
  *
@@ -48,7 +48,7 @@ public class RateLimitingConfig {
 
     /**
      * Thread-safe map of general-tier buckets, one per client IP.
-     * Exposed as a bean so {@link com.cadence.security.filter.RateLimitingFilter}
+     * Exposed as a bean so {@link com.nove.security.filter.RateLimitingFilter}
      * can call {@link #resolveBucket(String)} without holding its own state.
      */
     @Bean(name = "generalBucketCache")

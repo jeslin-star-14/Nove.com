@@ -1,6 +1,6 @@
-package com.cadence.entity;
+package com.nove.entity;
 
-import com.cadence.entity.enums.NotificationType;
+import com.nove.entity.enums.NotificationType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

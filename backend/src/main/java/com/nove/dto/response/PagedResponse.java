@@ -1,4 +1,4 @@
-package com.cadence.dto.response;
+package com.nove.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

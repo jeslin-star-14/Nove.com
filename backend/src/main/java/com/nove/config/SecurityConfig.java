@@ -1,9 +1,9 @@
-package com.cadence.config;
+package com.nove.config;
 
-import com.cadence.security.CustomAccessDeniedHandler;
-import com.cadence.security.CustomAuthenticationEntryPoint;
-import com.cadence.security.filter.JwtAuthenticationFilter;
-import com.cadence.security.filter.RateLimitingFilter;
+import com.nove.security.CustomAccessDeniedHandler;
+import com.nove.security.CustomAuthenticationEntryPoint;
+import com.nove.security.filter.JwtAuthenticationFilter;
+import com.nove.security.filter.RateLimitingFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,7 +22,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfigurationSource;
 
 /**
- * Central Spring Security configuration for the Cadence platform.
+ * Central Spring Security configuration for the Nove platform.
  *
  * <p>Defines the HTTP security filter chain, wires the custom JWT
  * authentication filter ahead of Spring's default username/password

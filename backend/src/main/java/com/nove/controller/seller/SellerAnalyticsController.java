@@ -1,11 +1,11 @@
-package com.cadence.controller.seller;
+package com.nove.controller.seller;
 
-import com.cadence.dto.common.ReportDto;
-import com.cadence.dto.response.AnalyticsResponse;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.ProductResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.ReportService;
+import com.nove.dto.common.ReportDto;
+import com.nove.dto.response.AnalyticsResponse;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.ProductResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.ReportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;

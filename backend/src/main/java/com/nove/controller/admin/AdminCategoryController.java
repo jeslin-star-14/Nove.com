@@ -1,9 +1,9 @@
-package com.cadence.controller.admin;
+package com.nove.controller.admin;
 
-import com.cadence.dto.request.CategoryRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.CategoryResponse;
-import com.cadence.service.CategoryService;
+import com.nove.dto.request.CategoryRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.CategoryResponse;
+import com.nove.service.CategoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

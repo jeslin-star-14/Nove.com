@@ -1,12 +1,12 @@
-package com.cadence.controller.customer;
+package com.nove.controller.customer;
 
-import com.cadence.dto.request.CheckoutRequest;
-import com.cadence.dto.request.CreateOrderRequest;
-import com.cadence.dto.response.ApiResponse;
-import com.cadence.dto.response.CheckoutSummaryResponse;
-import com.cadence.dto.response.OrderResponse;
-import com.cadence.security.SecurityUtils;
-import com.cadence.service.OrderService;
+import com.nove.dto.request.CheckoutRequest;
+import com.nove.dto.request.CreateOrderRequest;
+import com.nove.dto.response.ApiResponse;
+import com.nove.dto.response.CheckoutSummaryResponse;
+import com.nove.dto.response.OrderResponse;
+import com.nove.security.SecurityUtils;
+import com.nove.service.OrderService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
  * customer confirms.
  *
  * <p>Order placement here creates the order in a {@code PENDING_PAYMENT} state; the order only
- * moves to {@code CONFIRMED} once {@link com.cadence.controller.customer.PaymentController}
+ * moves to {@code CONFIRMED} once {@link com.nove.controller.customer.PaymentController}
  * verifies a successful Razorpay payment against it. Kept as a separate controller from
  * {@code CustomerOrderController} because checkout is a multi-step workflow (summary → place)
  * rather than a CRUD resource.</p>
