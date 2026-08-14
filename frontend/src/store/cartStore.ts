@@ -32,7 +32,7 @@ export const useCartStore = create<CartState>()(
       toggleCart: () => set({ isCartOpen: !get().isCartOpen }),
     }),
     {
-      name: 'fashionhub-cart',
+      name: 'nove-cart',
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ itemCount: s.itemCount }),
     },

@@ -1,0 +1,10 @@
+diff a/frontend/src/components/common/Search/SearchBar.tsx b/frontend/src/components/common/Search/SearchBar.tsx	(rejected hunks)
+@@ -27,7 +27,7 @@ export function SearchBar({ placeholder = 'Search for clothes, brands, styles…
+   const [focused, setFocused]   = useState(false)
+   const debouncedQuery          = useDebounce(query, 300)
+   const containerRef             = useRef<HTMLDivElement>(null)
+-  const [recentSearches, setRecentSearches] = useLocalStorage<string[]>('fashionhub-recent-searches', [])
++  const [recentSearches, setRecentSearches] = useLocalStorage<string[]>('nove-recent-searches', [])
+ 
+   const { data: suggestions = [] } = useQuery({
+     queryKey: ['search-suggestions', debouncedQuery],

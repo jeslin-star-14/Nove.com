@@ -1,0 +1,10 @@
+diff a/frontend/src/lib/razorpay.ts b/frontend/src/lib/razorpay.ts	(rejected hunks)
+@@ -75,7 +75,7 @@ export async function initiateRazorpayPayment(opts: InitiatePaymentOptions): Pro
+     key: RAZORPAY_KEY,
+     amount: opts.amount,
+     currency: opts.currency ?? 'INR',
+-    name: 'FashionHub',
++    name: 'NOVE',
+     description: `Order #${opts.orderCode}`,
+     image: '/logo.svg',
+     order_id: opts.orderId,

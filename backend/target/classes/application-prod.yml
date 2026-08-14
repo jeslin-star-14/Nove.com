@@ -1,0 +1,101 @@
+# =====================================================================================
+# Cadence — Production Profile
+# No secrets or hosts are hard-coded here; every sensitive or environment-specific value
+# is sourced from an environment variable injected by the deployment platform (container
+# orchestrator / secrets manager). This file only encodes production-appropriate *policy*
+# (stricter logging, connection pool sizing, disabled introspection endpoints).
+# Activate with: SPRING_PROFILES_ACTIVE=prod
+# =====================================================================================
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        generate_statistics: false
+
+  flyway:
+    clean-disabled: true   # hard safety net — 'flyway:clean' can never run in prod
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      ssl:
+        enabled: ${REDIS_SSL_ENABLED:true}
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+  forward-headers-strategy: framework   # trust X-Forwarded-* from the load balancer/reverse proxy
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}                          # required — app fails fast on boot if unset
+    access-token-expiration: ${JWT_ACCESS_EXPIRATION:900000}
+    refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}        # exact production domain(s) only, no wildcard
+
+  aws:
+    access-key: ${AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_KEY}
+    region: ${AWS_REGION}
+    s3:
+      bucket-name: ${AWS_S3_BUCKET}
+
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID}
+    key-secret: ${RAZORPAY_KEY_SECRET}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET}
+
+  frontend:
+    base-url: ${FRONTEND_BASE_URL}
+
+  rate-limit:
+    capacity: ${RATE_LIMIT_CAPACITY:60}
+    refill-tokens: ${RATE_LIMIT_REFILL_TOKENS:60}
+    refill-duration-seconds: ${RATE_LIMIT_REFILL_SECONDS:60}
+
+logging:
+  level:
+    root: WARN
+    com.cadence: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  file:
+    name: /var/log/cadence/app.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health   # 'info' dropped in prod — no build metadata exposed publicly
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_UI_ENABLED:false}   # off by default in prod; flip on only for a controlled review
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}

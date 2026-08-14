@@ -44,7 +44,7 @@ export const useUIStore = create<UIState>()(
       setPageLoading: (pageLoading) => set({ pageLoading }),
     }),
     {
-      name: 'cadence-ui',
+      name: 'nove-ui',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ theme: state.theme }),
       onRehydrateStorage: () => (state) => {

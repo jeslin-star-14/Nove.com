@@ -1,0 +1,79 @@
+# =====================================================================================
+# Cadence — Local Development Profile
+# Verbose logging and permissive defaults to make local iteration fast. Never used for
+# a real deployment; secrets here are throwaway local values, not production credentials.
+# Activate with: SPRING_PROFILES_ACTIVE=dev (also the default if unset — see application.yml)
+# =====================================================================================
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cadence_dev
+    username: cadence_dev
+    password: cadence_dev
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        generate_statistics: false
+
+  flyway:
+    clean-disabled: false  # convenient for local resets; never true in prod
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  mail:
+    # Point at a local dev SMTP catcher (e.g. MailHog / Mailpit) instead of a real provider.
+    host: localhost
+    port: 1025
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: always
+
+app:
+  jwt:
+    secret: dev-only-secret-do-not-use-in-production-0123456789abcdef
+    access-token-expiration: 3600000    # 1 hour — longer, for easier local debugging
+    refresh-token-expiration: 1209600000 # 14 days
+
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+
+  aws:
+    s3:
+      bucket-name: cadence-assets-dev
+
+  frontend:
+    base-url: http://localhost:5173
+
+  rate-limit:
+    capacity: 1000              # loosened locally so testing isn't throttled
+    refill-tokens: 1000
+    refill-duration-seconds: 60
+
+logging:
+  level:
+    root: INFO
+    com.cadence: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+
+springdoc:
+  swagger-ui:
+    enabled: true

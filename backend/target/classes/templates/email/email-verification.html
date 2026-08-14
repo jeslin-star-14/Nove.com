@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .mail-icon {
+            text-align: center;
+            font-size: 60px;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .button:hover {
+            background: #5568d3;
+        }
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .welcome-box {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nove.com</h1>
+        </div>
+        <div class="content">
+            <div class="mail-icon">✉️</div>
+            <h2 style="text-align: center;">Welcome to Nove.com!</h2>
+            <p>Dear <strong>${userName}</strong>,</p>
+            <p>Thank you for signing up with Nove.com! We're excited to have you on board.</p>
+            
+            <div class="welcome-box">
+                <strong>🎉 One more step to get started!</strong><br>
+                Please verify your email address to activate your account.
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="${verificationUrl}" class="button">Verify Email Address</a>
+            </div>
+            
+            <p>If the button doesn't work, copy and paste this link into your browser:</p>
+            <p style="word-break: break-all; color: #667eea;">${verificationUrl}</p>
+            
+            <div class="info-box">
+                <strong>Why verify your email?</strong><br>
+                Verifying your email helps us ensure account security and enables you to:
+                <ul style="margin: 10px 0;">
+                    <li>Recover your account if you forget your password</li>
+                    <li>Receive important updates about your orders</li>
+                    <li>Get exclusive offers and promotions</li>
+                </ul>
+            </div>
+            
+            <p>If you didn't create an account on Nove.com, you can safely ignore this email.</p>
+            
+            <p>Welcome aboard!<br>The Nove.com Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Nove.com. All rights reserved.</p>
+            <p>This is an automated email, please do not reply.</p>
+        </div>
+    </div>
+</body>
+</html>

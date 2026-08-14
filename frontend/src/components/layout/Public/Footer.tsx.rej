@@ -1,0 +1,10 @@
+diff a/frontend/src/components/layout/Public/Footer.tsx b/frontend/src/components/layout/Public/Footer.tsx	(rejected hunks)
+@@ -79,7 +79,7 @@ export function Footer() {
+             <ul className="space-y-3">
+               <li className="flex items-start gap-2.5">
+                 <MdEmail size={16} className="text-primary-400 mt-0.5 shrink-0" />
+-                <span className="text-sm text-secondary-400">support@cadence.com</span>
++                <span className="text-sm text-secondary-400">support@nove.com</span>
+               </li>
+               <li className="flex items-start gap-2.5">
+                 <MdPhone size={16} className="text-primary-400 mt-0.5 shrink-0" />

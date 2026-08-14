@@ -47,7 +47,7 @@ export function ReportGenerator() {
       const url  = URL.createObjectURL(new Blob([blob.data]))
       const a    = document.createElement('a')
       a.href     = url
-      a.download = `fashionhub-${selectedType.toLowerCase()}-report.${data.format.toLowerCase()}`
+      a.download = `nove-${selectedType.toLowerCase()}-report.${data.format.toLowerCase()}`
       a.click()
       URL.revokeObjectURL(url)
       toast.success('Report downloaded successfully.')

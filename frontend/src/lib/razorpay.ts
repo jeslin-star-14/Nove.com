@@ -75,7 +75,7 @@ export async function initiateRazorpayPayment(opts: InitiatePaymentOptions): Pro
     key: RAZORPAY_KEY,
     amount: opts.amount,
     currency: opts.currency ?? 'INR',
-    name: 'FashionHub',
+    name: 'NOVE',
     description: `Order #${opts.orderCode}`,
     image: '/logo.svg',
     order_id: opts.orderId,

@@ -1,0 +1,10 @@
+diff a/frontend/src/components/seller/Dashboard/SellerDashboard.tsx b/frontend/src/components/seller/Dashboard/SellerDashboard.tsx	(rejected hunks)
+@@ -45,7 +45,7 @@ export function SellerDashboard() {
+               {isExpired ? 'Subscription Expired — Your products are now hidden' : `Subscription expires in ${subscription!.daysRemaining} day${subscription!.daysRemaining > 1 ? 's' : ''}`}
+             </p>
+             <p className={`text-xs mt-0.5 ${isExpired ? 'text-red-600' : 'text-amber-600'}`}>
+-              Renew now to keep selling on FashionHub.
++              Renew now to keep selling on NOVE.
+             </p>
+           </div>
+           <Link to="/seller/subscription">

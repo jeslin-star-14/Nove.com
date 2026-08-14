@@ -1,0 +1,12 @@
+diff a/frontend/package.json b/frontend/package.json	(rejected hunks)
+@@ -1,8 +1,8 @@
+ {
+-  "name": "cadence-frontend",
++  "name": "nove-frontend",
+   "private": true,
+   "version": "1.0.0",
+-  "description": "CADENCE - Curated Multi-Vendor Fashion Marketplace",
++  "description": "NOVE - Curated Multi-Vendor Fashion Marketplace",
+   "type": "module",
+   "scripts": {
+     "dev": "vite",

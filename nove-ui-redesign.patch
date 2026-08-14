@@ -1,0 +1,912 @@
+diff --git a/frontend/index.html b/frontend/index.html
+index 2120630d..3705aad1 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -4,16 +4,16 @@
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <meta name="description" content="CADENCE - A Curated Multi-Vendor Fashion Marketplace" />
+-    <meta name="theme-color" content="#5c2d28" />
++    <meta name="description" content="NOVE - A Curated Multi-Vendor Fashion Marketplace" />
++    <meta name="theme-color" content="#c46833" />
+     <link rel="preconnect" href="https://fonts.googleapis.com" />
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+-    <title>CADENCE — Curated Fashion Marketplace</title>
++    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
++    <title>NOVE — Curated Fashion Marketplace</title>
+     <script>
+       // Apply persisted theme before paint to avoid a flash of the wrong theme.
+       try {
+-        var stored = JSON.parse(localStorage.getItem('cadence-ui') || '{}')
++        var stored = JSON.parse(localStorage.getItem('nove-ui') || '{}')
+         if (stored?.state?.theme === 'dark') document.documentElement.classList.add('dark')
+       } catch (e) {}
+     </script>
+diff --git a/frontend/package.json b/frontend/package.json
+index b48f21e1..1ad39a8f 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -1,8 +1,8 @@
+ {
+-  "name": "cadence-frontend",
++  "name": "nove-frontend",
+   "private": true,
+   "version": "1.0.0",
+-  "description": "CADENCE - Curated Multi-Vendor Fashion Marketplace",
++  "description": "NOVE - Curated Multi-Vendor Fashion Marketplace",
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+diff --git a/frontend/src/components/admin/Categories/categoryManager.tsx b/frontend/src/components/admin/Categories/CategoryManager.tsx
+similarity index 100%
+rename from frontend/src/components/admin/Categories/categoryManager.tsx
+rename to frontend/src/components/admin/Categories/CategoryManager.tsx
+diff --git a/frontend/src/components/admin/ Orders/AdminOrderList.tsx b/frontend/src/components/admin/Orders/AdminOrderList.tsx
+similarity index 100%
+rename from frontend/src/components/admin/ Orders/AdminOrderList.tsx
+rename to frontend/src/components/admin/Orders/AdminOrderList.tsx
+diff --git a/frontend/src/components/admin/Reports/ReportGenerator.tsx b/frontend/src/components/admin/Reports/ReportGenerator.tsx
+index a9e34970..d6ca029a 100644
+--- a/frontend/src/components/admin/Reports/ReportGenerator.tsx
++++ b/frontend/src/components/admin/Reports/ReportGenerator.tsx
+@@ -47,7 +47,7 @@ export function ReportGenerator() {
+       const url  = URL.createObjectURL(new Blob([blob.data]))
+       const a    = document.createElement('a')
+       a.href     = url
+-      a.download = `fashionhub-${selectedType.toLowerCase()}-report.${data.format.toLowerCase()}`
++      a.download = `nove-${selectedType.toLowerCase()}-report.${data.format.toLowerCase()}`
+       a.click()
+       URL.revokeObjectURL(url)
+       toast.success('Report downloaded successfully.')
+diff --git a/frontend/src/components/common/Search/SearchBar.tsx b/frontend/src/components/common/Search/SearchBar.tsx
+index 0db77646..abc53268 100644
+--- a/frontend/src/components/common/Search/SearchBar.tsx
++++ b/frontend/src/components/common/Search/SearchBar.tsx
+@@ -27,7 +27,7 @@ export function SearchBar({ placeholder = 'Search for clothes, brands, styles…
+   const [focused, setFocused]   = useState(false)
+   const debouncedQuery          = useDebounce(query, 300)
+   const containerRef             = useRef<HTMLDivElement>(null)
+-  const [recentSearches, setRecentSearches] = useLocalStorage<string[]>('fashionhub-recent-searches', [])
++  const [recentSearches, setRecentSearches] = useLocalStorage<string[]>('nove-recent-searches', [])
+ 
+   const { data: suggestions = [] } = useQuery({
+     queryKey: ['search-suggestions', debouncedQuery],
+diff --git a/frontend/src/components/customer/Orders/Ordertracking.tsx b/frontend/src/components/customer/Orders/OrderTracking.tsx
+similarity index 100%
+rename from frontend/src/components/customer/Orders/Ordertracking.tsx
+rename to frontend/src/components/customer/Orders/OrderTracking.tsx
+diff --git a/frontend/src/components/layout/Public/Footer.tsx b/frontend/src/components/layout/Public/Footer.tsx
+index 9ecf70de..d660b345 100644
+--- a/frontend/src/components/layout/Public/Footer.tsx
++++ b/frontend/src/components/layout/Public/Footer.tsx
+@@ -79,7 +79,7 @@ export function Footer() {
+             <ul className="space-y-3">
+               <li className="flex items-start gap-2.5">
+                 <MdEmail size={16} className="text-primary-400 mt-0.5 shrink-0" />
+-                <span className="text-sm text-secondary-400">support@cadence.com</span>
++                <span className="text-sm text-secondary-400">support@nove.com</span>
+               </li>
+               <li className="flex items-start gap-2.5">
+                 <MdPhone size={16} className="text-primary-400 mt-0.5 shrink-0" />
+diff --git a/frontend/src/components/layout/Public/HeroBanner.tsx b/frontend/src/components/layout/Public/HeroBanner.tsx
+index 70ec0b75..b541e78e 100644
+--- a/frontend/src/components/layout/Public/HeroBanner.tsx
++++ b/frontend/src/components/layout/Public/HeroBanner.tsx
+@@ -10,59 +10,67 @@ interface HeroBannerProps {
+   interval?: number
+ }
+ 
++/**
++ * The four bands of the NOVE swatch — peach, tan, cream, sky — used everywhere in the
++ * brand as a literal color reference rather than an abstract logo mark. Order here is
++ * deliberate: it matches the swatch as photographed, top to bottom.
++ */
++const SWATCH = ['bg-primary-300', 'bg-secondary-300', 'bg-paper', 'bg-accent-200']
++
+ // ─── Fallback slides rendered when no banners are fetched yet ─────────────────
+ const FALLBACK_SLIDES = [
+   {
+     id: '1',
+-    title: 'New Season Arrivals',
+-    subtitle: 'Discover the latest trends in fashion. Up to 50% off on selected styles.',
+-    cta: 'Shop Now',
++    eyebrow: 'New season',
++    title: 'Cut from a different swatch',
++    subtitle: 'Independent labels, curated by hand. Every piece traced back to the maker who cut it.',
++    cta: 'Shop the edit',
+     ctaLink: '/products',
+-    gradient: 'from-primary-900 via-primary-800 to-primary-700',
+-    accentColor: 'bg-primary-400',
+-    badge: '🔥 New Arrivals',
+   },
+   {
+     id: '2',
+-    title: "Women's Fashion Week",
+-    subtitle: 'Exclusive collections from top designers. Limited time offers inside.',
+-    cta: 'Explore Collection',
++    eyebrow: "Women's edit",
++    title: 'Fashion week, on your terms',
++    subtitle: 'Exclusive drops from designers you won\u2019t find on every rack.',
++    cta: 'Explore the collection',
+     ctaLink: '/products?category=women',
+-    gradient: 'from-violet-900 via-purple-800 to-fuchsia-700',
+-    accentColor: 'bg-fuchsia-400',
+-    badge: '✨ Exclusive',
+   },
+   {
+     id: '3',
+-    title: 'Ethnic Wear Festival',
+-    subtitle: 'Celebrate every occasion in style. Handpicked ethnic collections await.',
+-    cta: 'Browse Ethnic',
++    eyebrow: 'Festival ready',
++    title: 'Ethnic wear, reimagined',
++    subtitle: 'Handpicked pieces for every occasion, from a hundred independent ateliers.',
++    cta: 'Browse ethnic wear',
+     ctaLink: '/products?category=ethnic',
+-    gradient: 'from-orange-900 via-amber-800 to-yellow-700',
+-    accentColor: 'bg-amber-400',
+-    badge: '🎉 Festival Special',
+   },
+ ]
+ 
+-export function HeroBanner({ banners, autoPlay = true, interval = 5000 }: HeroBannerProps) {
++export function HeroBanner({ autoPlay = true, interval = 6000 }: HeroBannerProps) {
+   const [current, setCurrent] = useState(0)
+-  const [paused, setPaused]   = useState(false)
++  const [paused, setPaused] = useState(false)
++  const [mounted, setMounted] = useState(false)
+ 
+   const total = FALLBACK_SLIDES.length
+ 
+   const next = useCallback(() => setCurrent((c) => (c + 1) % total), [total])
+   const prev = useCallback(() => setCurrent((c) => (c - 1 + total) % total), [total])
+ 
++  useEffect(() => {
++    // Triggers the page-load entrance sequence exactly once, a beat after mount so the
++    // browser has a frame to paint the initial (pre-animation) state first.
++    const raf = requestAnimationFrame(() => setMounted(true))
++    return () => cancelAnimationFrame(raf)
++  }, [])
++
+   useEffect(() => {
+     if (!autoPlay || paused) return
+     const timer = setInterval(next, interval)
+     return () => clearInterval(timer)
+   }, [autoPlay, paused, interval, next])
+ 
+-  // Touch / swipe
+   const touchStart = React.useRef<number | null>(null)
+   const handleTouchStart = (e: React.TouchEvent) => { touchStart.current = e.touches[0].clientX }
+-  const handleTouchEnd   = (e: React.TouchEvent) => {
++  const handleTouchEnd = (e: React.TouchEvent) => {
+     if (touchStart.current === null) return
+     const delta = e.changedTouches[0].clientX - touchStart.current
+     if (Math.abs(delta) > 50) delta > 0 ? prev() : next()
+@@ -73,78 +81,111 @@ export function HeroBanner({ banners, autoPlay = true, interval = 5000 }: HeroBa
+ 
+   return (
+     <section
+-      className="relative overflow-hidden"
++      className="relative overflow-hidden bg-paper"
+       onMouseEnter={() => setPaused(true)}
+       onMouseLeave={() => setPaused(false)}
+       onTouchStart={handleTouchStart}
+       onTouchEnd={handleTouchEnd}
+       aria-label="Featured promotions"
+     >
+-      {/* Slide */}
+-      <div
+-        key={slide.id}
+-        className={clsx(
+-          'relative bg-gradient-to-br flex items-center min-h-[420px] md:min-h-[520px]',
+-          slide.gradient,
+-          'animate-fade-in',
+-        )}
+-      >
+-        {/* Decorative circles */}
+-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+-          <div className={clsx('absolute -top-20 -right-20 w-80 h-80 rounded-full opacity-10', slide.accentColor)} />
+-          <div className={clsx('absolute -bottom-10 -left-10 w-60 h-60 rounded-full opacity-10', slide.accentColor)} />
+-          <div className={clsx('absolute top-1/2 right-1/4 w-40 h-40 rounded-full opacity-5', slide.accentColor)} />
+-          {/* Grid pattern */}
+-          <div className="absolute inset-0 opacity-[0.04]" style={{
+-            backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
+-            backgroundSize: '32px 32px',
+-          }} />
++      <div className="relative flex items-center min-h-[480px] md:min-h-[600px]">
++        {/* Ambient swatch panels — soft, oversized color fields instead of a stock photo,
++            drifting very slowly to give the hero a pulse without competing with the copy. */}
++        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
++          <div className="absolute -right-24 -top-32 w-[32rem] h-[32rem] rounded-full bg-primary-200/70 animate-[drift_18s_ease-in-out_infinite]" />
++          <div className="absolute right-10 bottom-0 w-80 h-80 rounded-full bg-accent-200/60 animate-[drift_22s_ease-in-out_infinite_reverse]" />
++          <div className="absolute -left-16 bottom-1/4 w-64 h-64 rounded-full bg-secondary-200/70 animate-[drift_14s_ease-in-out_infinite]" />
+         </div>
+ 
+-        {/* Content */}
+         <div className="relative max-w-screen-xl mx-auto px-6 sm:px-10 py-16 w-full">
+           <div className="max-w-2xl">
+-            {/* Badge */}
+-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white text-sm font-medium mb-5 border border-white/20">
+-              {slide.badge}
++            {/* Swatch strip — the signature. Draws in band by band on first load, then
++                sits still as a quiet underline for the eyebrow label. */}
++            <div className="flex h-1.5 w-28 rounded-full overflow-hidden mb-6 ring-1 ring-ink/5">
++              {SWATCH.map((color, i) => (
++                <span
++                  key={color + i}
++                  className={clsx(color, 'flex-1 origin-left transition-transform duration-700 ease-out')}
++                  style={{
++                    transform: mounted ? 'scaleX(1)' : 'scaleX(0)',
++                    transitionDelay: `${i * 120}ms`,
++                  }}
++                />
++              ))}
+             </div>
+ 
+-            {/* Heading */}
+-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-white leading-tight">
++            <p
++              className="text-xs font-semibold tracking-[0.2em] uppercase text-primary-700 transition-all duration-500 ease-out"
++              style={{
++                opacity: mounted ? 1 : 0,
++                transform: mounted ? 'translateY(0)' : 'translateY(8px)',
++                transitionDelay: '150ms',
++              }}
++            >
++              {slide.eyebrow}
++            </p>
++
++            <h1
++              key={slide.id}
++              className="mt-3 text-4xl sm:text-5xl lg:text-[3.4rem] font-display font-semibold text-ink leading-[1.08] transition-all duration-500 ease-out"
++              style={{
++                opacity: mounted ? 1 : 0,
++                transform: mounted ? 'translateY(0)' : 'translateY(14px)',
++                transitionDelay: '230ms',
++              }}
++            >
+               {slide.title}
+             </h1>
+ 
+-            {/* Subtitle */}
+-            <p className="mt-4 text-lg text-white/80 leading-relaxed max-w-xl">
++            <p
++              className="mt-4 text-lg text-ink-soft leading-relaxed max-w-xl transition-all duration-500 ease-out"
++              style={{
++                opacity: mounted ? 1 : 0,
++                transform: mounted ? 'translateY(0)' : 'translateY(14px)',
++                transitionDelay: '320ms',
++              }}
++            >
+               {slide.subtitle}
+             </p>
+ 
+-            {/* CTAs */}
+-            <div className="flex flex-wrap gap-3 mt-8">
++            <div
++              className="flex flex-wrap gap-3 mt-8 transition-all duration-500 ease-out"
++              style={{
++                opacity: mounted ? 1 : 0,
++                transform: mounted ? 'translateY(0)' : 'translateY(14px)',
++                transitionDelay: '410ms',
++              }}
++            >
+               <Link
+                 to={slide.ctaLink}
+-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-secondary-900 font-semibold rounded-xl hover:bg-white/90 active:scale-95 transition-all duration-150 shadow-lg"
++                className="inline-flex items-center gap-2 px-7 py-3.5 bg-ink text-paper font-semibold rounded-xl hover:bg-primary-700 active:scale-95 transition-all duration-150 shadow-card"
+               >
+                 {slide.cta}
+               </Link>
+               <Link
+                 to="/seller/register"
+-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 text-white font-semibold rounded-xl border border-white/30 hover:bg-white/20 active:scale-95 transition-all duration-150 backdrop-blur-sm"
++                className="inline-flex items-center gap-2 px-7 py-3.5 bg-transparent text-ink font-semibold rounded-xl border border-ink/15 hover:border-ink/30 hover:bg-white/50 active:scale-95 transition-all duration-150"
+               >
+-                Sell with Us
++                Sell on NOVE
+               </Link>
+             </div>
+ 
+-            {/* Stats strip */}
+-            <div className="flex flex-wrap gap-8 mt-10">
++            <div
++              className="flex flex-wrap gap-8 mt-10 transition-all duration-500 ease-out"
++              style={{
++                opacity: mounted ? 1 : 0,
++                transform: mounted ? 'translateY(0)' : 'translateY(14px)',
++                transitionDelay: '490ms',
++              }}
++            >
+               {[
+                 { value: '10K+', label: 'Products' },
+-                { value: '500+', label: 'Sellers' },
+-                { value: '4.8★', label: 'Rating' },
++                { value: '500+', label: 'Independent sellers' },
++                { value: '4.8', label: 'Average rating' },
+               ].map(({ value, label }) => (
+-                <div key={label} className="text-white">
+-                  <p className="text-2xl font-bold">{value}</p>
+-                  <p className="text-sm text-white/60 mt-0.5">{label}</p>
++                <div key={label}>
++                  <p className="text-2xl font-display font-semibold text-ink">{value}</p>
++                  <p className="text-sm text-ink-faint mt-0.5">{label}</p>
+                 </div>
+               ))}
+             </div>
+@@ -157,52 +198,49 @@ export function HeroBanner({ banners, autoPlay = true, interval = 5000 }: HeroBa
+         <>
+           <button
+             onClick={prev}
+-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 transition-colors flex items-center justify-center"
++            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 backdrop-blur-sm text-ink hover:bg-white transition-colors flex items-center justify-center shadow-tag"
+             aria-label="Previous slide"
+           >
+-            <MdChevronLeft size={24} />
++            <MdChevronLeft size={22} />
+           </button>
+           <button
+             onClick={next}
+-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 transition-colors flex items-center justify-center"
++            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 backdrop-blur-sm text-ink hover:bg-white transition-colors flex items-center justify-center shadow-tag"
+             aria-label="Next slide"
+           >
+-            <MdChevronRight size={24} />
++            <MdChevronRight size={22} />
+           </button>
+ 
+-          {/* Dot indicators */}
+-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+-            {FALLBACK_SLIDES.map((_, i) => (
++          {/* Swatch-band progress — each slide "spends" one color from the strip instead
++              of a generic dot or bar, tying the carousel mechanic back to the signature. */}
++          <div className="absolute bottom-0 left-0 w-full h-1.5 flex" role="tablist" aria-label="Slide progress">
++            {FALLBACK_SLIDES.map((s, i) => (
+               <button
+-                key={i}
++                key={s.id}
++                role="tab"
++                aria-selected={i === current}
++                aria-label={`Go to slide ${i + 1}`}
+                 onClick={() => setCurrent(i)}
+-                className={clsx(
+-                  'rounded-full transition-all duration-300',
+-                  i === current ? 'w-8 h-2 bg-white' : 'w-2 h-2 bg-white/40 hover:bg-white/70',
++                className={clsx(SWATCH[i % SWATCH.length], 'flex-1 relative overflow-hidden')}
++              >
++                {i === current && autoPlay && !paused && (
++                  <span
++                    key={current}
++                    className="absolute inset-0 bg-ink/25 origin-left"
++                    style={{ animation: `slideProgress ${interval}ms linear` }}
++                  />
+                 )}
+-                aria-label={`Go to slide ${i + 1}`}
+-                aria-current={i === current ? 'true' : undefined}
+-              />
++              </button>
+             ))}
+           </div>
+-
+-          {/* Auto-play progress bar */}
+-          {autoPlay && !paused && (
+-            <div className="absolute bottom-0 left-0 h-0.5 bg-white/30 w-full overflow-hidden">
+-              <div
+-                key={current}
+-                className="h-full bg-white/80"
+-                style={{ animation: `slideProgress ${interval}ms linear` }}
+-              />
+-            </div>
+-          )}
+         </>
+       )}
+ 
+       <style>{`
+-        @keyframes slideProgress {
+-          from { width: 0% }
+-          to   { width: 100% }
++        @keyframes slideProgress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
++        @keyframes drift {
++          0%, 100% { transform: translate(0, 0) scale(1); }
++          50%      { transform: translate(-16px, 12px) scale(1.04); }
+         }
+       `}</style>
+     </section>
+@@ -215,39 +253,40 @@ interface PromoCard {
+   subtitle: string
+   cta: string
+   link: string
+-  gradient: string
++  swatch: string
+   emoji: string
+ }
+ 
+ const PROMO_CARDS: PromoCard[] = [
+-  { title: "Men's Collection", subtitle: 'Smart casuals to formals', cta: 'Shop Men', link: '/products?category=men', gradient: 'from-blue-900 to-blue-700', emoji: '👔' },
+-  { title: "Women's Collection", subtitle: 'Trendy styles for every mood', cta: 'Shop Women', link: '/products?category=women', gradient: 'from-pink-900 to-rose-700', emoji: '👗' },
+-  { title: 'Kids & Baby', subtitle: 'Cute & comfortable fits', cta: 'Shop Kids', link: '/products?category=kids', gradient: 'from-teal-900 to-teal-700', emoji: '🧒' },
++  { title: "Men's edit", subtitle: 'Smart casuals to formals', cta: 'Shop men', link: '/products?category=men', swatch: 'bg-primary-200', emoji: '\u{1F454}' },
++  { title: "Women's edit", subtitle: 'Trending styles, every mood', cta: 'Shop women', link: '/products?category=women', swatch: 'bg-accent-200', emoji: '\u{1F457}' },
++  { title: 'Kids & baby', subtitle: 'Cute, comfortable fits', cta: 'Shop kids', link: '/products?category=kids', swatch: 'bg-secondary-200', emoji: '\u{1F9D2}' },
+ ]
+ 
+ export function PromoBannerRow() {
+   return (
+     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+-      {PROMO_CARDS.map((card) => (
++      {PROMO_CARDS.map((card, i) => (
+         <Link
+           key={card.title}
+           to={card.link}
+           className={clsx(
+-            'relative overflow-hidden rounded-2xl bg-gradient-to-br p-6 group',
+-            card.gradient,
+-            'hover:shadow-lg hover:scale-[1.01] transition-all duration-200',
++            'relative overflow-hidden rounded-2xl p-6 group border border-ink/5',
++            card.swatch,
++            'hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200',
+           )}
++          style={{ animationDelay: `${i * 80}ms` }}
+         >
+-          <div className="absolute -right-4 -bottom-4 text-7xl opacity-20 group-hover:opacity-30 transition-opacity select-none" aria-hidden="true">
++          <div className="absolute -right-3 -bottom-3 text-7xl opacity-25 group-hover:opacity-40 group-hover:scale-110 transition-all duration-300 select-none" aria-hidden="true">
+             {card.emoji}
+           </div>
+-          <p className="text-white font-display font-bold text-xl">{card.title}</p>
+-          <p className="text-white/70 text-sm mt-1">{card.subtitle}</p>
+-          <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-white bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg transition-colors">
+-            {card.cta} →
++          <p className="text-ink font-display font-semibold text-xl">{card.title}</p>
++          <p className="text-ink-soft text-sm mt-1">{card.subtitle}</p>
++          <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink bg-white/60 group-hover:bg-white px-3 py-1.5 rounded-lg transition-colors">
++            {card.cta} &rarr;
+           </div>
+         </Link>
+       ))}
+     </div>
+   )
+-}
+\ No newline at end of file
++}
+diff --git a/frontend/src/components/seller/ Analytics/SalesChart.tsx b/frontend/src/components/seller/Analytics/SalesChart.tsx
+similarity index 100%
+rename from frontend/src/components/seller/ Analytics/SalesChart.tsx
+rename to frontend/src/components/seller/Analytics/SalesChart.tsx
+diff --git a/frontend/src/components/seller/Dashboard/SellerDashboard.tsx b/frontend/src/components/seller/Dashboard/SellerDashboard.tsx
+index 5fb48008..2f9f79df 100644
+--- a/frontend/src/components/seller/Dashboard/SellerDashboard.tsx
++++ b/frontend/src/components/seller/Dashboard/SellerDashboard.tsx
+@@ -45,7 +45,7 @@ export function SellerDashboard() {
+               {isExpired ? 'Subscription Expired — Your products are now hidden' : `Subscription expires in ${subscription!.daysRemaining} day${subscription!.daysRemaining > 1 ? 's' : ''}`}
+             </p>
+             <p className={`text-xs mt-0.5 ${isExpired ? 'text-red-600' : 'text-amber-600'}`}>
+-              Renew now to keep selling on FashionHub.
++              Renew now to keep selling on NOVE.
+             </p>
+           </div>
+           <Link to="/seller/subscription">
+diff --git a/frontend/src/components/seller/Products/ImageUploder.tsx b/frontend/src/components/seller/Products/ImageUploader.tsx
+similarity index 100%
+rename from frontend/src/components/seller/Products/ImageUploder.tsx
+rename to frontend/src/components/seller/Products/ImageUploader.tsx
+diff --git a/frontend/src/components/seller/Products/Variantmanager.tsx b/frontend/src/components/seller/Products/VariantManager.tsx
+similarity index 100%
+rename from frontend/src/components/seller/Products/Variantmanager.tsx
+rename to frontend/src/components/seller/Products/VariantManager.tsx
+diff --git a/frontend/src/components/seller/Subscription/SubscriptionStatus.tsx b/frontend/src/components/seller/Subscription/SubscriptionStatus.tsx
+index e54396eb..1fb1f103 100644
+--- a/frontend/src/components/seller/Subscription/SubscriptionStatus.tsx
++++ b/frontend/src/components/seller/Subscription/SubscriptionStatus.tsx
+@@ -61,7 +61,7 @@ export function SubscriptionStatus() {
+     <div className="space-y-5 max-w-3xl">
+       <div>
+         <h1 className="text-xl font-bold text-secondary-900">Subscription</h1>
+-        <p className="text-sm text-secondary-500 mt-0.5">Manage your FashionHub seller subscription</p>
++        <p className="text-sm text-secondary-500 mt-0.5">Manage your NOVE seller subscription</p>
+       </div>
+ 
+       {/* Current subscription card */}
+@@ -133,7 +133,7 @@ export function SubscriptionStatus() {
+         <div className="bg-white rounded-2xl border-2 border-dashed border-secondary-300 p-8 text-center">
+           <MdCardMembership size={40} className="mx-auto text-secondary-300 mb-3" />
+           <p className="text-base font-semibold text-secondary-700">No Active Subscription</p>
+-          <p className="text-sm text-secondary-500 mt-1 mb-5">Subscribe to a plan to start selling on FashionHub.</p>
++          <p className="text-sm text-secondary-500 mt-1 mb-5">Subscribe to a plan to start selling on NOVE.</p>
+           <Button icon={<MdCardMembership size={18} />} onClick={() => setPlanModal(true)}>Choose a Plan</Button>
+         </div>
+       )}
+diff --git a/frontend/src/lib/constants.ts b/frontend/src/lib/constants.ts
+index 82db6307..97e0aab8 100644
+--- a/frontend/src/lib/constants.ts
++++ b/frontend/src/lib/constants.ts
+@@ -1,4 +1,4 @@
+-export const APP_NAME = 'CADENCE'
++export const APP_NAME = 'NOVE'
+ export const APP_TAGLINE = 'Curated Fashion, In Step With You'
+ 
+ export const ROLES = {
+diff --git a/frontend/src/lib/razorpay.ts b/frontend/src/lib/razorpay.ts
+index e9f6bef9..7a4d42eb 100644
+--- a/frontend/src/lib/razorpay.ts
++++ b/frontend/src/lib/razorpay.ts
+@@ -75,7 +75,7 @@ export async function initiateRazorpayPayment(opts: InitiatePaymentOptions): Pro
+     key: RAZORPAY_KEY,
+     amount: opts.amount,
+     currency: opts.currency ?? 'INR',
+-    name: 'FashionHub',
++    name: 'NOVE',
+     description: `Order #${opts.orderCode}`,
+     image: '/logo.svg',
+     order_id: opts.orderId,
+diff --git a/frontend/src/pages/customer/CartPage.tsx b/frontend/src/pages/customer/CartPage.tsx
+index b82c97e8..e2f88e22 100644
+--- a/frontend/src/pages/customer/CartPage.tsx
++++ b/frontend/src/pages/customer/CartPage.tsx
+@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/Input'
+ import { EmptyState } from '@/components/ui/EmptyState'
+ import { SectionLoader } from '@/components/ui/Spinner'
+ import { useCart } from '@/hooks/useCart'
+-import { CartItemRow } from '@/components/customer/Cart/CartItemRow'
++import { CartItemRow } from '@/components/customer/Cart/CartItem'
+ import { formatCurrency } from '@/lib/formatters'
+ 
+ /**
+diff --git a/frontend/src/pages/public/HomePage.tsx b/frontend/src/pages/public/HomePage.tsx
+index 54e33d58..a14af874 100644
+--- a/frontend/src/pages/public/HomePage.tsx
++++ b/frontend/src/pages/public/HomePage.tsx
+@@ -1,4 +1,4 @@
+-import React from 'react'
++import React, { useEffect, useRef, useState } from 'react'
+ import { Link } from 'react-router-dom'
+ import { MdArrowForward } from 'react-icons/md'
+ import { HeroBanner, PromoBannerRow } from '@/components/layout/Public/HeroBanner'
+@@ -7,40 +7,85 @@ import { SectionLoader } from '@/components/ui/Spinner'
+ import { StarRating } from '@/components/ui/StarRating'
+ import { formatCurrency, calculateDiscountPercent } from '@/lib/formatters'
+ 
+-function ProductCard({ product }: { product: any }) {
++/**
++ * Reveals its children once they scroll into view, rather than animating everything on
++ * mount — the hero already owns the page-load moment (see HeroBanner), so sections
++ * further down earn their motion by being scrolled to, not by racing to appear at once.
++ */
++function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
++  const ref = useRef<HTMLDivElement>(null)
++  const [visible, setVisible] = useState(false)
++
++  useEffect(() => {
++    const node = ref.current
++    if (!node) return
++    const observer = new IntersectionObserver(
++      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect() } },
++      { threshold: 0.15 },
++    )
++    observer.observe(node)
++    return () => observer.disconnect()
++  }, [])
++
++  return (
++    <div
++      ref={ref}
++      className="transition-all duration-700 ease-out"
++      style={{
++        opacity: visible ? 1 : 0,
++        transform: visible ? 'translateY(0)' : 'translateY(24px)',
++        transitionDelay: `${delay}ms`,
++      }}
++    >
++      {children}
++    </div>
++  )
++}
++
++function ProductCard({ product, index }: { product: any; index: number }) {
+   const effectivePrice = product.discountedPrice ?? product.price
+   const discountPct = product.discountedPrice ? calculateDiscountPercent(product.price, product.discountedPrice) : 0
+ 
+   return (
+-    <Link
+-      to={`/products/${product.id}`}
+-      className="bg-white rounded-2xl border border-secondary-200 shadow-card overflow-hidden hover:shadow-card-hover transition-shadow group"
+-    >
+-      <div className="relative aspect-square bg-secondary-100 overflow-hidden">
+-        {product.images?.[0] ? (
+-          <img src={product.images[0].imageUrl} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+-        ) : (
+-          <div className="w-full h-full flex items-center justify-center text-5xl">👗</div>
+-        )}
+-        {discountPct > 0 && (
+-          <span className="absolute top-2 left-2 bg-danger-500 text-white text-2xs font-bold px-2 py-1 rounded-full">{discountPct}% OFF</span>
+-        )}
+-      </div>
+-      <div className="p-4">
+-        <p className="text-sm font-medium text-secondary-900 line-clamp-1">{product.title}</p>
+-        <p className="text-xs text-secondary-500 mt-0.5">{product.brand}</p>
+-        {product.totalReviews > 0 && (
+-          <div className="flex items-center gap-1.5 mt-1.5">
+-            <StarRating value={product.averageRating} size={12} />
+-            <span className="text-2xs text-secondary-400">({product.totalReviews})</span>
++    <Reveal delay={(index % 4) * 60}>
++      <Link
++        to={`/products/${product.id}`}
++        className="block bg-white rounded-2xl border border-ink/5 shadow-card overflow-hidden hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200 group"
++      >
++        <div className="relative aspect-square bg-paper-dim overflow-hidden">
++          {product.images?.[0] ? (
++            <img
++              src={product.images[0].imageUrl}
++              alt={product.title}
++              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
++            />
++          ) : (
++            <div className="w-full h-full flex items-center justify-center text-5xl">{'\u{1F457}'}</div>
++          )}
++          {discountPct > 0 && (
++            <span className="absolute top-2 left-2 bg-primary-600 text-white text-2xs font-bold px-2 py-1 rounded-full">
++              {discountPct}% OFF
++            </span>
++          )}
++        </div>
++        <div className="p-4">
++          <p className="text-sm font-medium text-ink line-clamp-1">{product.title}</p>
++          <p className="text-xs text-ink-faint mt-0.5">{product.brand}</p>
++          {product.totalReviews > 0 && (
++            <div className="flex items-center gap-1.5 mt-1.5">
++              <StarRating value={product.averageRating} size={12} />
++              <span className="text-2xs text-ink-faint">({product.totalReviews})</span>
++            </div>
++          )}
++          <div className="flex items-baseline gap-2 mt-2">
++            <span className="text-base font-bold text-ink">{formatCurrency(effectivePrice)}</span>
++            {product.discountedPrice && (
++              <span className="text-xs text-ink-faint line-through">{formatCurrency(product.price)}</span>
++            )}
+           </div>
+-        )}
+-        <div className="flex items-baseline gap-2 mt-2">
+-          <span className="text-base font-bold text-secondary-900">{formatCurrency(effectivePrice)}</span>
+-          {product.discountedPrice && <span className="text-xs text-secondary-400 line-through">{formatCurrency(product.price)}</span>}
+         </div>
+-      </div>
+-    </Link>
++      </Link>
++    </Reveal>
+   )
+ }
+ 
+@@ -51,47 +96,62 @@ export default function HomePage() {
+     <div>
+       <HeroBanner />
+ 
+-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+-        <PromoBannerRow />
++      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 py-10 space-y-14">
++        <Reveal>
++          <PromoBannerRow />
++        </Reveal>
+ 
+         {/* Featured products */}
+         <section>
+-          <div className="flex items-center justify-between mb-5">
+-            <div>
+-              <h2 className="text-xl font-bold text-secondary-900">Featured Products</h2>
+-              <p className="text-sm text-secondary-500 mt-0.5">Hand-picked styles trending right now</p>
++          <Reveal>
++            <div className="flex items-center justify-between mb-5">
++              <div>
++                <h2 className="text-xl font-display font-semibold text-ink">Featured picks</h2>
++                <p className="text-sm text-ink-faint mt-0.5">Hand-picked styles trending right now</p>
++              </div>
++              <Link to="/products" className="text-sm text-primary-700 hover:text-primary-800 font-medium flex items-center gap-1">
++                View all <MdArrowForward size={14} />
++              </Link>
+             </div>
+-            <Link to="/products" className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1">
+-              View all <MdArrowForward size={14} />
+-            </Link>
+-          </div>
++          </Reveal>
+ 
+           {isLoading ? (
+             <SectionLoader />
+           ) : (
+             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+-              {(featured ?? []).map((product) => (
+-                <ProductCard key={product.id} product={product} />
++              {(featured ?? []).map((product, i) => (
++                <ProductCard key={product.id} product={product} index={i} />
+               ))}
+             </div>
+           )}
+         </section>
+ 
+-        {/* Seller CTA */}
+-        <section className="bg-gradient-to-br from-secondary-900 to-secondary-800 rounded-2xl p-8 sm:p-10 text-center text-white relative overflow-hidden">
+-          <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-primary-600/20" />
+-          <h2 className="text-2xl font-display font-bold relative">Start Selling on FashionHub</h2>
+-          <p className="text-secondary-300 mt-2 max-w-lg mx-auto relative">
+-            Join thousands of sellers reaching millions of fashion-conscious customers across India.
+-          </p>
+-          <Link
+-            to="/seller/register"
+-            className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-primary-600 hover:bg-primary-700 rounded-xl font-semibold transition-colors relative"
+-          >
+-            Register as a Seller <MdArrowForward size={18} />
+-          </Link>
+-        </section>
++        {/* Seller CTA — recolored to the swatch, with the same signature strip as the hero */}
++        <Reveal>
++          <section className="relative overflow-hidden rounded-2xl p-8 sm:p-10 text-center bg-ink">
++            <div className="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-primary-500/20" />
++            <div className="absolute -left-10 -bottom-10 w-56 h-56 rounded-full bg-accent-500/10" />
++
++            <div className="flex h-1.5 w-24 rounded-full overflow-hidden mx-auto mb-6 relative">
++              <span className="flex-1 bg-primary-300" />
++              <span className="flex-1 bg-secondary-300" />
++              <span className="flex-1 bg-paper" />
++              <span className="flex-1 bg-accent-200" />
++            </div>
++
++            <h2 className="text-2xl font-display font-semibold text-paper relative">Start selling on NOVE</h2>
++            <p className="text-paper/70 mt-2 max-w-lg mx-auto relative">
++              Join hundreds of independent labels reaching fashion-conscious customers across India.
++            </p>
++            <Link
++              to="/seller/register"
++              className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-primary-400 hover:bg-primary-300 text-ink rounded-xl font-semibold transition-colors relative"
++            >
++              Register as a seller <MdArrowForward size={18} />
++            </Link>
++          </section>
++        </Reveal>
+       </div>
+     </div>
+   )
+-}
+\ No newline at end of file
++}
+diff --git a/frontend/src/store/authStore.ts b/frontend/src/store/authStore.ts
+index b9f76459..48ef2741 100644
+--- a/frontend/src/store/authStore.ts
++++ b/frontend/src/store/authStore.ts
+@@ -38,7 +38,7 @@ export const useAuthStore = create<AuthState>()(
+         set({ user: null, accessToken: null, refreshToken: null, isAuthenticated: false }),
+     }),
+     {
+-      name: 'fashionhub-auth',
++      name: 'nove-auth',
+       storage: createJSONStorage(() => localStorage),
+       partialize: (state) => ({
+         user: state.user,
+diff --git a/frontend/src/store/cartStore.ts b/frontend/src/store/cartStore.ts
+index ff1ac22c..fbb92505 100644
+--- a/frontend/src/store/cartStore.ts
++++ b/frontend/src/store/cartStore.ts
+@@ -32,7 +32,7 @@ export const useCartStore = create<CartState>()(
+       toggleCart: () => set({ isCartOpen: !get().isCartOpen }),
+     }),
+     {
+-      name: 'fashionhub-cart',
++      name: 'nove-cart',
+       storage: createJSONStorage(() => localStorage),
+       partialize: (s) => ({ itemCount: s.itemCount }),
+     },
+diff --git a/frontend/src/store/uiStore.ts b/frontend/src/store/uiStore.ts
+index 52b734d0..896cd0e4 100644
+--- a/frontend/src/store/uiStore.ts
++++ b/frontend/src/store/uiStore.ts
+@@ -44,7 +44,7 @@ export const useUIStore = create<UIState>()(
+       setPageLoading: (pageLoading) => set({ pageLoading }),
+     }),
+     {
+-      name: 'cadence-ui',
++      name: 'nove-ui',
+       storage: createJSONStorage(() => localStorage),
+       partialize: (state) => ({ theme: state.theme }),
+       onRehydrateStorage: () => (state) => {
+diff --git a/frontend/tailwind.config.ts b/frontend/tailwind.config.ts
+index 74c8daa8..3558f5db 100644
+--- a/frontend/tailwind.config.ts
++++ b/frontend/tailwind.config.ts
+@@ -7,52 +7,52 @@ const config: Config = {
+     extend: {
+       colors: {
+         paper: {
+-          DEFAULT: '#FAF8F4',
+-          dim: '#F2EEE6',
++          DEFAULT: '#FDFBE3',
++          dim: '#F8DFAF',
+           card: '#FFFFFF',
+         },
+         ink: {
+-          DEFAULT: '#1F0805',
+-          soft: '#4A3530',
+-          faint: '#8A7868',
++          DEFAULT: '#2B2420',
++          soft: '#5A4F45',
++          faint: '#8F8578',
+         },
+         primary: {
+-          50:  '#fdf4f3',
+-          100: '#fbe6e3',
+-          200: '#f5cdc7',
+-          300: '#e8a89d',
+-          400: '#d47a6a',
+-          500: '#b8503e',
+-          600: '#963829',
+-          700: '#7a2920',
+-          800: '#5c2d28',
+-          900: '#3d1410',
+-          950: '#1f0805',
++          50:  '#fef8f1',
++          100: '#fcedd9',
++          200: '#f8dab0',
++          300: '#f2c199',
++          400: '#eba573',
++          500: '#df8449',
++          600: '#c46833',
++          700: '#a1502a',
++          800: '#7c3f26',
++          900: '#5c2f1e',
++          950: '#331a10',
+         },
+         secondary: {
+-          50:  '#faf9f7',
+-          100: '#f2efe9',
+-          200: '#e3ddd1',
+-          300: '#cbc0a9',
+-          400: '#a89878',
+-          500: '#8a7858',
+-          600: '#6f5f45',
+-          700: '#574a37',
+-          800: '#3d342a',
+-          900: '#241f1a',
+-          950: '#13100d',
++          50:  '#fefcf4',
++          100: '#fbf3dd',
++          200: '#f8dfaf',
++          300: '#f0c983',
++          400: '#e3ac54',
++          500: '#c98f39',
++          600: '#a5712c',
++          700: '#805726',
++          800: '#5f4222',
++          900: '#40301c',
++          950: '#231a0f',
+         },
+         accent: {
+-          50:  '#fdfaee',
+-          100: '#fbf3d2',
+-          200: '#f5e3a0',
+-          300: '#ecca6a',
+-          400: '#dcab47',
+-          500: '#bd9361',
+-          600: '#a07641',
+-          700: '#7e5c33',
+-          800: '#62462a',
+-          900: '#473322',
++          50:  '#f2f8ff',
++          100: '#e2eeff',
++          200: '#cde4ff',
++          300: '#a6cdfc',
++          400: '#78adf4',
++          500: '#4e8be5',
++          600: '#356bc7',
++          700: '#2a539e',
++          800: '#254575',
++          900: '#213b56',
+         },
+         success: {
+           50:  '#f0fdf4',
+@@ -79,7 +79,7 @@ const config: Config = {
+       },
+       fontFamily: {
+         sans: ['Inter', 'system-ui', 'sans-serif'],
+-        display: ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
++        display: ['Fraunces', 'Playfair Display', 'Georgia', 'serif'],
+         mono: ['JetBrains Mono', 'monospace'],
+       },
+       fontSize: {

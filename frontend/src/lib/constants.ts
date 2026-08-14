@@ -1,4 +1,4 @@
-export const APP_NAME = 'CADENCE'
+export const APP_NAME = 'NOVE'
 export const APP_TAGLINE = 'Curated Fashion, In Step With You'
 
 export const ROLES = {

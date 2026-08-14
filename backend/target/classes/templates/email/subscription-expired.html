@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Expired</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .alert-icon {
+            text-align: center;
+            font-size: 60px;
+            color: #ef4444;
+            margin: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .button:hover {
+            background: #5568d3;
+        }
+        .info-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .plan-options {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nove.com</h1>
+        </div>
+        <div class="content">
+            <div class="alert-icon">⚠</div>
+            <h2 style="color: #ef4444; text-align: center;">Subscription Expired</h2>
+            <p>Dear <strong>${sellerName}</strong>,</p>
+            <p>Your subscription has expired. Your shop has been temporarily suspended and your products are no longer visible to customers.</p>
+            
+            <div class="info-box">
+                <strong>Expired Plan:</strong> ${planName}<br>
+                <strong>Expiry Date:</strong> ${expiryDate}
+            </div>
+            
+            <h3>Current Status:</h3>
+            <ul>
+                <li>❌ Shop is suspended</li>
+                <li>❌ Products are hidden from marketplace</li>
+                <li>❌ Cannot list new products</li>
+                <li>❌ Cannot process orders</li>
+            </ul>
+            
+            <p><strong>Renew now to restore your shop and continue selling!</strong></p>
+            
+            <div style="text-align: center;">
+                <a href="${renewalUrl}" class="button">Renew Subscription Now</a>
+            </div>
+            
+            <div class="plan-options">
+                <h3 style="margin-top: 0;">Choose Your Plan:</h3>
+                <p>Explore our subscription plans and choose the one that best fits your business needs.</p>
+                <a href="${plansUrl}">View All Plans</a>
+            </div>
+            
+            <p>Once you renew, your shop will be automatically reactivated and your products will be visible again.</p>
+            
+            <p>Need help? Our support team is here to assist you.</p>
+            
+            <p>Best regards,<br>The Nove.com Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Nove.com. All rights reserved.</p>
+            <p>This is an automated email, please do not reply.</p>
+        </div>
+    </div>
+</body>
+</html>

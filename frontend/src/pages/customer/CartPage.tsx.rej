@@ -1,0 +1,10 @@
+diff a/frontend/src/pages/customer/CartPage.tsx b/frontend/src/pages/customer/CartPage.tsx	(rejected hunks)
+@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/Input'
+ import { EmptyState } from '@/components/ui/EmptyState'
+ import { SectionLoader } from '@/components/ui/Spinner'
+ import { useCart } from '@/hooks/useCart'
+-import { CartItemRow } from '@/components/customer/Cart/CartItemRow'
++import { CartItemRow } from '@/components/customer/Cart/CartItem'
+ import { formatCurrency } from '@/lib/formatters'
+ 
+ /**

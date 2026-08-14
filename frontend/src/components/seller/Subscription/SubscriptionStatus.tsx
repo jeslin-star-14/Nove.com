@@ -61,7 +61,7 @@ export function SubscriptionStatus() {
     <div className="space-y-5 max-w-3xl">
       <div>
         <h1 className="text-xl font-bold text-secondary-900">Subscription</h1>
-        <p className="text-sm text-secondary-500 mt-0.5">Manage your FashionHub seller subscription</p>
+        <p className="text-sm text-secondary-500 mt-0.5">Manage your NOVE seller subscription</p>
       </div>
 
       {/* Current subscription card */}
@@ -133,7 +133,7 @@ export function SubscriptionStatus() {
         <div className="bg-white rounded-2xl border-2 border-dashed border-secondary-300 p-8 text-center">
           <MdCardMembership size={40} className="mx-auto text-secondary-300 mb-3" />
           <p className="text-base font-semibold text-secondary-700">No Active Subscription</p>
-          <p className="text-sm text-secondary-500 mt-1 mb-5">Subscribe to a plan to start selling on FashionHub.</p>
+          <p className="text-sm text-secondary-500 mt-1 mb-5">Subscribe to a plan to start selling on NOVE.</p>
           <Button icon={<MdCardMembership size={18} />} onClick={() => setPlanModal(true)}>Choose a Plan</Button>
         </div>
       )}

@@ -1,0 +1,10 @@
+diff a/frontend/src/store/authStore.ts b/frontend/src/store/authStore.ts	(rejected hunks)
+@@ -38,7 +38,7 @@ export const useAuthStore = create<AuthState>()(
+         set({ user: null, accessToken: null, refreshToken: null, isAuthenticated: false }),
+     }),
+     {
+-      name: 'fashionhub-auth',
++      name: 'nove-auth',
+       storage: createJSONStorage(() => localStorage),
+       partialize: (state) => ({
+         user: state.user,
