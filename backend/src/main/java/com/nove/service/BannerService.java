@@ -36,14 +36,15 @@ public class BannerService {
     }
 
     @Transactional
-    public BannerResponse createBanner(BannerRequest request) {
+    public BannerResponse createBanner(BannerRequest request, String imageUrl) {
         Banner banner = Banner.builder()
                 .title(request.getTitle())
-                .description(request.getDescription())
-                .imageUrl(request.getImageUrl())
+                .imageUrl(imageUrl)
                 .linkUrl(request.getLinkUrl())
                 .displayOrder(request.getDisplayOrder())
                 .active(request.isActive())
+                .startDate(request.getStartDate())
+                .endDate(request.getEndDate())
                 .build();
 
         banner = bannerRepository.save(banner);
@@ -51,17 +52,29 @@ public class BannerService {
     }
 
     @Transactional
-    public BannerResponse updateBanner(Long id, BannerRequest request) {
+    public BannerResponse updateBanner(Long id, BannerRequest request, String imageUrl) {
         Banner banner = bannerRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Banner not found"));
 
         banner.setTitle(request.getTitle());
-        banner.setDescription(request.getDescription());
-        banner.setImageUrl(request.getImageUrl());
+        if (imageUrl != null) {
+            banner.setImageUrl(imageUrl);
+        }
         banner.setLinkUrl(request.getLinkUrl());
         banner.setDisplayOrder(request.getDisplayOrder());
         banner.setActive(request.isActive());
+        banner.setStartDate(request.getStartDate());
+        banner.setEndDate(request.getEndDate());
 
+        banner = bannerRepository.save(banner);
+        return convertToResponse(banner);
+    }
+
+    @Transactional
+    public BannerResponse toggleBannerStatus(Long id) {
+        Banner banner = bannerRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Banner not found"));
+        banner.setActive(!banner.isActive());
         banner = bannerRepository.save(banner);
         return convertToResponse(banner);
     }
@@ -78,7 +91,7 @@ public class BannerService {
         return BannerResponse.builder()
                 .id(banner.getId())
                 .title(banner.getTitle())
-                .description(banner.getDescription())
+                .description("")
                 .imageUrl(banner.getImageUrl())
                 .linkUrl(banner.getLinkUrl())
                 .displayOrder(banner.getDisplayOrder())

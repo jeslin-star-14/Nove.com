@@ -23,6 +23,10 @@ public class CategoryService {
                 .toList();
     }
 
+    public List<CategoryResponse> getAllCategoriesWithSubCategories() {
+        return getAllCategories();
+    }
+
     public CategoryResponse getCategoryById(Long id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Category not found"));
