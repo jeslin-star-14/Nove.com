@@ -1,6 +1,6 @@
 package com.nove.service;
 
-import com.nove.dto.common.PagedResponse;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.request.CheckoutRequest;
 import com.nove.dto.response.OrderDetailResponse;
 import com.nove.dto.response.OrderResponse;

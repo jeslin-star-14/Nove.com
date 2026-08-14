@@ -1,6 +1,6 @@
 package com.nove.service;
 
-import com.nove.dto.common.PagedResponse;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.request.CreateProductRequest;
 import com.nove.dto.request.UpdateProductRequest;
 import com.nove.dto.response.ProductDetailResponse;
@@ -44,6 +44,27 @@ public class ProductService {
         return convertToDetailResponse(product);
     }
 
+    public PagedResponse<ProductResponse> getPublicProducts(com.nove.dto.common.FilterDto filter, org.springframework.data.domain.Pageable pageable) {
+        // TODO: Implement filtering logic
+        Page<Product> productPage = productRepository.findAll(PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize()
+        ));
+        
+        List<ProductResponse> content = productPage.getContent().stream()
+                .map(this::convertToResponse)
+                .toList();
+
+        return new PagedResponse<>(
+                content,
+                productPage.getNumber(),
+                productPage.getPageSize(),
+                productPage.getTotalElements(),
+                productPage.getTotalPages(),
+                productPage.isLast()
+        );
+    }
+
     public ProductResponse createProduct(CreateProductRequest request) {
         throw new BusinessException("Product creation not yet implemented");
     }
@@ -80,5 +101,40 @@ public class ProductService {
                 .averageRating(product.getAverageRating())
                 .totalReviews(product.getTotalReviews())
                 .build();
+    }
+
+    public ProductDetailResponse getPublicProductById(Long productId) {
+        return getProductById(productId);
+    }
+
+    public ProductDetailResponse getPublicProductBySlug(String slug) {
+        Product product = productRepository.findBySlug(slug)
+                .orElseThrow(() -> new BusinessException("Product not found"));
+        return convertToDetailResponse(product);
+    }
+
+    public PagedResponse<ProductResponse> getFeaturedProducts(org.springframework.data.domain.Pageable pageable) {
+        // TODO: Implement featured products logic
+        Page<Product> productPage = productRepository.findAll(PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize()
+        ));
+        
+        List<ProductResponse> content = productPage.getContent().stream()
+                .map(this::convertToResponse)
+                .toList();
+
+        return new PagedResponse<>(
+                content,
+                productPage.getNumber(),
+                productPage.getPageSize(),
+                productPage.getTotalElements(),
+                productPage.getTotalPages(),
+                productPage.isLast()
+        );
+    }
+
+    public PagedResponse<ProductResponse> getRelatedProducts(Long productId, int limit) {
+        return new PagedResponse<>(List.of(), 0, limit, 0L, 0, true);
     }
 }

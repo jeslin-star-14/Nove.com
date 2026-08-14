@@ -1,7 +1,7 @@
 package com.nove.service;
 
 import com.nove.dto.common.AddressDto;
-import com.nove.dto.common.PagedResponse;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.request.*;
 import com.nove.dto.response.*;
 import com.nove.entity.Address;

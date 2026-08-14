@@ -1,6 +1,6 @@
 package com.nove.controller.admin;
 
-import com.nove.dto.common.PagedResponse;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.request.BlockCustomerRequest;
 import com.nove.dto.response.ApiResponse;
 import com.nove.dto.response.CustomerDetailResponse;

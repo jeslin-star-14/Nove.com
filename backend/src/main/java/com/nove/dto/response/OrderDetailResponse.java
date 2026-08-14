@@ -1,5 +1,6 @@
 package com.nove.dto.response;
 
+import com.nove.dto.common.AddressDto;
 import com.nove.entity.enums.OrderStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

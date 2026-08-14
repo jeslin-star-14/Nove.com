@@ -1,11 +1,14 @@
 package com.nove.service;
 
 import com.nove.dto.request.ReviewRequest;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.response.ReviewResponse;
 import com.nove.entity.Review;
 import com.nove.exception.BusinessException;
 import com.nove.repository.ReviewRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,6 +23,23 @@ public class ReviewService {
         return reviewRepository.findByProductId(productId).stream()
                 .map(this::convertToResponse)
                 .toList();
+    }
+
+    public PagedResponse<ReviewResponse> getReviewsByProductId(Long productId, Pageable pageable) {
+        Page<Review> reviewPage = reviewRepository.findByProductIdOrderByCreatedAtDesc(productId, pageable);
+        
+        List<ReviewResponse> content = reviewPage.getContent().stream()
+                .map(this::convertToResponse)
+                .toList();
+
+        return new PagedResponse<>(
+                content,
+                reviewPage.getNumber(),
+                reviewPage.getSize(),
+                reviewPage.getTotalElements(),
+                reviewPage.getTotalPages(),
+                reviewPage.isLast()
+        );
     }
 
     public ReviewResponse createReview(ReviewRequest request) {

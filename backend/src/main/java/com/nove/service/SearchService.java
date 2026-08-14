@@ -1,6 +1,6 @@
 package com.nove.service;
 
-import com.nove.dto.common.PagedResponse;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.response.ProductResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
