@@ -1,6 +1,7 @@
 package com.nove.repository;
 
 import com.nove.entity.Address;
+import com.nove.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -16,9 +17,13 @@ import java.util.Optional;
 @Repository
 public interface AddressRepository extends JpaRepository<Address, Long> {
 
+    List<Address> findByUser(User user);
+
     List<Address> findByUserIdOrderByIsDefaultDescCreatedAtDesc(Long userId);
 
     Optional<Address> findByIdAndUserId(Long id, Long userId);
+
+    Optional<Address> findByUserAndIsDefaultTrue(User user);
 
     Optional<Address> findByUserIdAndIsDefaultTrue(Long userId);
 

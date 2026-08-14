@@ -19,6 +19,10 @@ import java.util.List;
 @Repository
 public interface BannerRepository extends JpaRepository<Banner, Long> {
 
+    List<Banner> findAllByOrderByDisplayOrderAsc();
+
+    List<Banner> findByActiveOrderByDisplayOrderAsc(boolean active);
+
     Page<Banner> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
     @Query("SELECT b FROM Banner b WHERE b.active = true " +

@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * Data access for {@link Review}. {@link #existsByCustomerIdAndProductId} enforces the
@@ -16,6 +17,8 @@ import java.math.BigDecimal;
  */
 @Repository
 public interface ReviewRepository extends JpaRepository<Review, Long> {
+
+    List<Review> findByProductId(Long productId);
 
     Page<Review> findByProductIdOrderByCreatedAtDesc(Long productId, Pageable pageable);
 
