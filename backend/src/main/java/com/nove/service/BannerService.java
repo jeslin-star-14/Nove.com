@@ -29,6 +29,10 @@ public class BannerService {
                 .toList();
     }
 
+    public List<BannerResponse> getAllBanners(org.springframework.data.domain.Pageable pageable) {
+        return getAllBanners();
+    }
+
     public BannerResponse getBannerById(Long id) {
         Banner banner = bannerRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Banner not found"));

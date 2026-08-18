@@ -30,18 +30,23 @@ public class OrderService {
                 .map(this::convertToSummary)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                orderPage.getNumber(),
-                orderPage.getSize(),
-                orderPage.getTotalElements(),
-                orderPage.getTotalPages(),
-                orderPage.isLast()
-        );
+        return PagedResponse.of(orderPage, content);
     }
 
     public List<OrderResponse> getMyOrders() {
         return List.of();
+    }
+
+    public PagedResponse<Object> getOrdersBySellerId(Long sellerId, com.nove.entity.enums.OrderStatus status, org.springframework.data.domain.Pageable pageable) {
+        return PagedResponse.of(org.springframework.data.domain.Page.empty(), List.of());
+    }
+
+    public OrderDetailResponse updateOrderStatusBySeller(Long sellerId, Long orderId, com.nove.entity.enums.OrderStatus status) {
+        throw new RuntimeException("Update order status not yet implemented");
+    }
+
+    public OrderDetailResponse shipOrder(Long sellerId, Long orderId, String trackingNumber, String carrier) {
+        throw new RuntimeException("Ship order not yet implemented");
     }
 
     public OrderDetailResponse getOrderById(Long orderId) {
@@ -62,8 +67,8 @@ public class OrderService {
                 .customerName(order.getUser().getFirstName() + " " + order.getUser().getLastName())
                 .customerEmail(order.getUser().getEmail())
                 .totalAmount(order.getTotalAmount())
-                .status(order.getStatus().name())
-                .paymentStatus(order.getPaymentStatus().name())
+                .status(order.getStatus().toString())
+                .paymentStatus(order.getPaymentStatus().toString())
                 .createdAt(order.getCreatedAt())
                 .build();
     }
@@ -72,8 +77,8 @@ public class OrderService {
         return OrderDetailResponse.builder()
                 .id(order.getId())
                 .orderNumber(order.getOrderNumber())
-                .status(order.getStatus().name())
-                .paymentStatus(order.getPaymentStatus().name())
+                .status(order.getStatus().toString())
+                .paymentStatus(order.getPaymentStatus().toString())
                 .subtotal(order.getSubtotal())
                 .shippingFee(order.getShippingFee())
                 .platformFee(order.getPlatformFee())

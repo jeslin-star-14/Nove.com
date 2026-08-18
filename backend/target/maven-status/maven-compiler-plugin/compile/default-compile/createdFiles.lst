@@ -2,6 +2,7 @@ com/nove/config/RazorpayConfig.class
 com/nove/security/filter/RateLimitingFilter.class
 com/nove/config/SecurityConfig.class
 com/nove/security/CustomAccessDeniedHandler.class
+com/nove/security/JwtUtil.class
 com/nove/config/SchedulerConfig.class
 com/nove/config/RateLimitingConfig.class
 com/nove/config/AwsS3Config.class

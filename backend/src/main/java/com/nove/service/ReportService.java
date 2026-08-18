@@ -1,7 +1,11 @@
 package com.nove.service;
 
+import com.nove.dto.response.AnalyticsResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -15,11 +19,19 @@ public class ReportService {
         return new byte[0];
     }
 
-    public Object generateSellerSalesAnalytics(Long sellerId, java.time.LocalDate startDate, java.time.LocalDate endDate, String groupBy) {
-        return new Object();
-    }
-
     public byte[] generateProductReport(String startDate, String endDate) {
         return new byte[0];
+    }
+
+    public AnalyticsResponse generateSellerSalesAnalytics(Long sellerId, LocalDate startDate, LocalDate endDate, String groupBy) {
+        return new AnalyticsResponse();
+    }
+
+    public List<Object> getSellerTopProducts(Long sellerId, LocalDate startDate, LocalDate endDate, int limit) {
+        return List.of();
+    }
+
+    public Object generateSellerRevenueBreakdown(Long sellerId, LocalDate startDate, LocalDate endDate) {
+        return new Object();
     }
 }

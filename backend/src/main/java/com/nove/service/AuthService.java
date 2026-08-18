@@ -33,4 +33,16 @@ public class AuthService {
         // TODO: Implement refresh token logic
         throw new RuntimeException("Refresh token not yet implemented");
     }
+
+    public void logout(RefreshTokenRequest request) {
+        // TODO: Implement logout logic
+    }
+
+    public void verifyEmail(String token) {
+        // TODO: Implement email verification
+    }
+
+    public void resendVerificationEmail(String email) {
+        // TODO: Implement resend verification
+    }
 }

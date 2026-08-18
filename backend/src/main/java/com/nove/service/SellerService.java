@@ -91,6 +91,14 @@ public class SellerService {
         return convertToProfileResponse(seller);
     }
 
+    public SellerProfileResponse uploadBusinessDocuments(Long sellerId, java.util.List<org.springframework.web.multipart.MultipartFile> documents) {
+        throw new RuntimeException("Upload business documents not yet implemented");
+    }
+
+    public SellerProfileResponse updateBankDetails(Long sellerId, String accountNumber, String ifscCode, String accountHolderName, String bankName) {
+        throw new RuntimeException("Update bank details not yet implemented");
+    }
+
     private SellerSummaryResponse convertToSummary(SellerProfile seller) {
         return SellerSummaryResponse.builder()
                 .id(seller.getId())

@@ -72,6 +72,12 @@ public class CategoryService {
         categoryRepository.deleteById(id);
     }
 
+    public CategoryResponse getCategoryBySlug(String slug) {
+        Category category = categoryRepository.findBySlug(slug)
+                .orElseThrow(() -> new BusinessException("Category not found"));
+        return convertToResponse(category);
+    }
+
     private CategoryResponse convertToResponse(Category category) {
         return CategoryResponse.builder()
                 .id(category.getId())

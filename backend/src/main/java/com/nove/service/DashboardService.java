@@ -1,9 +1,13 @@
 package com.nove.service;
 
 import com.nove.dto.response.AdminDashboardStatsResponse;
+import com.nove.dto.response.PagedResponse;
 import com.nove.dto.response.PlatformAnalyticsResponse;
+import com.nove.dto.response.SellerDashboardResponse;
 import com.nove.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -41,5 +45,17 @@ public class DashboardService {
                 .topSellingProducts(List.of())
                 .topSellers(List.of())
                 .build();
+    }
+
+    public SellerDashboardResponse getSellerDashboardSummary(Long sellerId) {
+        return new SellerDashboardResponse();
+    }
+
+    public PagedResponse<Object> getSellerRecentOrders(Long sellerId, Pageable pageable) {
+        return PagedResponse.of(Page.empty(), List.of());
+    }
+
+    public List<Object> getSellerLowStockProducts(Long sellerId, int threshold, Pageable pageable) {
+        return List.of();
     }
 }

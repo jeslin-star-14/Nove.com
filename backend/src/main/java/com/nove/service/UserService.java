@@ -72,8 +72,13 @@ public class UserService implements UserDetailsService {
         String token = jwtUtil.generateToken(user.getEmail(), user.getId(), user.getRole().name());
 
         return AuthResponse.builder()
-                .token(token)
-                .user(convertToUserResponse(user))
+                .userId(user.getId())
+                .email(user.getEmail())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .role(user.getRole())
+                .accessToken(token)
+                .expiresIn(86400000L)
                 .build();
     }
 
@@ -92,8 +97,13 @@ public class UserService implements UserDetailsService {
         String token = jwtUtil.generateToken(user.getEmail(), user.getId(), user.getRole().name());
 
         return AuthResponse.builder()
-                .token(token)
-                .user(convertToUserResponse(user))
+                .userId(user.getId())
+                .email(user.getEmail())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .role(user.getRole())
+                .accessToken(token)
+                .expiresIn(86400000L)
                 .build();
     }
 
@@ -127,6 +137,11 @@ public class UserService implements UserDetailsService {
         userRepository.save(user);
     }
 
+    @Transactional
+    public void changePassword(Long userId, ChangePasswordRequest request) {
+        changePassword(request);
+    }
+
     public PagedResponse<CustomerSummaryResponse> getAllCustomers(int page, int size) {
         Page<User> userPage = userRepository.findByRole(Role.CUSTOMER, PageRequest.of(page, size, Sort.by("createdAt").descending()));
         
@@ -134,14 +149,12 @@ public class UserService implements UserDetailsService {
                 .map(this::convertToCustomerSummary)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                userPage.getNumber(),
-                userPage.getSize(),
-                userPage.getTotalElements(),
-                userPage.getTotalPages(),
-                userPage.isLast()
-        );
+        return PagedResponse.of(userPage, content);
+    }
+
+    public PagedResponse<CustomerSummaryResponse> getAllCustomers(String status, String search, org.springframework.data.domain.Pageable pageable) {
+        // TODO: Implement filtering
+        return getAllCustomers(pageable.getPageNumber(), pageable.getPageSize());
     }
 
     public CustomerDetailResponse getCustomerById(Long customerId) {
@@ -243,8 +256,8 @@ public class UserService implements UserDetailsService {
                 .lastName(user.getLastName())
                 .phone(user.getPhone())
                 .avatarUrl(user.getAvatarUrl())
-                .role(user.getRole().name())
-                .status(user.getStatus().name())
+                .role(user.getRole())
+                .status(user.getStatus())
                 .emailVerified(user.isEmailVerified())
                 .build();
     }

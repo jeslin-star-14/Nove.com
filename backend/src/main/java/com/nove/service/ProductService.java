@@ -28,14 +28,7 @@ public class ProductService {
                 .map(this::convertToResponse)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                productPage.getNumber(),
-                productPage.getSize(),
-                productPage.getTotalElements(),
-                productPage.getTotalPages(),
-                productPage.isLast()
-        );
+        return PagedResponse.of(productPage, content);
     }
 
     public ProductDetailResponse getProductById(Long id) {
@@ -55,14 +48,12 @@ public class ProductService {
                 .map(this::convertToResponse)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                productPage.getNumber(),
-                productPage.getSize(),
-                productPage.getTotalElements(),
-                productPage.getTotalPages(),
-                productPage.isLast()
-        );
+        return PagedResponse.of(productPage, content);
+    }
+
+    public PagedResponse<ProductResponse> getProductsByCategoryId(Long categoryId, org.springframework.data.domain.Pageable pageable) {
+        // TODO: Implement category filtering
+        return getPublicProducts(null, pageable);
     }
 
     public ProductResponse createProduct(CreateProductRequest request) {
@@ -137,5 +128,38 @@ public class ProductService {
                 .map(this::convertToResponse)
                 .toList();
         return PagedResponse.of(productPage, content);
+    }
+
+    public PagedResponse<Object> getProductsBySeller(Long sellerId, com.nove.entity.enums.ProductStatus status, String search, org.springframework.data.domain.Pageable pageable) {
+        // TODO: Implement filtering by status and search
+        return PagedResponse.of(org.springframework.data.domain.Page.empty(), List.of());
+    }
+
+    public ProductDetailResponse getSellerProductById(Long sellerId, Long productId) {
+        return getProductById(productId);
+    }
+
+    public ProductResponse createProduct(Long sellerId, CreateProductRequest request, java.util.List<org.springframework.web.multipart.MultipartFile> images) {
+        return createProduct(request);
+    }
+
+    public ProductResponse updateProduct(Long sellerId, Long productId, UpdateProductRequest request) {
+        return updateProduct(productId, request);
+    }
+
+    public ProductResponse updateProductStatus(Long sellerId, Long productId, com.nove.entity.enums.ProductStatus status) {
+        throw new RuntimeException("Update product status not yet implemented");
+    }
+
+    public ProductResponse updateStock(Long sellerId, Long productId, Long variantId, Integer quantity) {
+        throw new RuntimeException("Update stock not yet implemented");
+    }
+
+    public ProductResponse addProductImages(Long sellerId, Long productId, java.util.List<org.springframework.web.multipart.MultipartFile> images) {
+        throw new RuntimeException("Add product images not yet implemented");
+    }
+
+    public void deleteProductImage(Long sellerId, Long productId, Long imageId) {
+        // TODO: Implement delete product image
     }
 }
