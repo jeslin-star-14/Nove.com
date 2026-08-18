@@ -58,4 +58,8 @@ public class DashboardService {
     public List<Object> getSellerLowStockProducts(Long sellerId, int threshold, Pageable pageable) {
         return List.of();
     }
+
+    public List<Object> getRecentActivity(int limit) {
+        return List.of();
+    }
 }

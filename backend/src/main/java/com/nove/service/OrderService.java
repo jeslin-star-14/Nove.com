@@ -87,4 +87,12 @@ public class OrderService {
                 .createdAt(order.getCreatedAt())
                 .build();
     }
+
+    public OrderDetailResponse updateOrderStatus(Long orderId, com.nove.entity.enums.OrderStatus status) {
+        throw new RuntimeException("Update order status not yet implemented");
+    }
+
+    public OrderDetailResponse cancelOrder(Long orderId, String reason) {
+        throw new RuntimeException("Cancel order not yet implemented");
+    }
 }

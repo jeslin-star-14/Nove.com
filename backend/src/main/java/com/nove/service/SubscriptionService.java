@@ -56,12 +56,21 @@ public class SubscriptionService {
         throw new BusinessException("Get current subscription not yet implemented");
     }
 
-    public void cancelSubscription(Long sellerId, String reason) {
+    public SubscriptionResponse cancelSubscription(Long sellerId, String reason) {
         // TODO: Implement cancel subscription
+        return new SubscriptionResponse();
     }
 
-    public com.nove.dto.response.PagedResponse<Object> getBillingHistory(Long sellerId, org.springframework.data.domain.Pageable pageable) {
+    public SubscriptionResponse cancelSubscription(Long sellerId) {
+        return cancelSubscription(sellerId, "");
+    }
+
+    public com.nove.dto.response.PagedResponse<SubscriptionResponse> getBillingHistory(Long sellerId, org.springframework.data.domain.Pageable pageable) {
         return com.nove.dto.response.PagedResponse.of(org.springframework.data.domain.Page.empty(), java.util.List.of());
+    }
+
+    public com.nove.dto.response.PagedResponse<SubscriptionResponse> getBillingHistory(Long sellerId) {
+        return getBillingHistory(sellerId, null);
     }
 
     private SubscriptionResponse convertToResponse(SubscriptionPlan plan) {

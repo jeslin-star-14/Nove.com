@@ -78,6 +78,24 @@ public class CategoryService {
         return convertToResponse(category);
     }
 
+    @Transactional
+    public CategoryResponse createCategory(CategoryRequest request, org.springframework.web.multipart.MultipartFile image) {
+        return createCategory(request);
+    }
+
+    @Transactional
+    public CategoryResponse updateCategory(Long id, CategoryRequest request, org.springframework.web.multipart.MultipartFile image) {
+        return updateCategory(id, request);
+    }
+
+    @Transactional
+    public void toggleCategoryStatus(Long id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Category not found"));
+        category.setActive(!category.isActive());
+        categoryRepository.save(category);
+    }
+
     private CategoryResponse convertToResponse(Category category) {
         return CategoryResponse.builder()
                 .id(category.getId())
