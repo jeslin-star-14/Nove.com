@@ -15,6 +15,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -61,28 +62,36 @@ public class OrderService {
     }
 
     private OrderSummaryResponse convertToSummary(Order order) {
+        String paymentStatusStr = (order.getPayment() != null) 
+                ? order.getPayment().getStatus().toString() 
+                : "PENDING";
+        
         return OrderSummaryResponse.builder()
                 .id(order.getId())
                 .orderNumber(order.getOrderNumber())
-                .customerName(order.getUser().getFirstName() + " " + order.getUser().getLastName())
-                .customerEmail(order.getUser().getEmail())
+                .customerName(order.getCustomer().getFirstName() + " " + order.getCustomer().getLastName())
+                .customerEmail(order.getCustomer().getEmail())
                 .totalAmount(order.getTotalAmount())
                 .status(order.getStatus().toString())
-                .paymentStatus(order.getPaymentStatus().toString())
+                .paymentStatus(paymentStatusStr)
                 .createdAt(order.getCreatedAt())
                 .build();
     }
 
     private OrderDetailResponse convertToDetailResponse(Order order) {
+        String paymentStatusStr = (order.getPayment() != null) 
+                ? order.getPayment().getStatus().toString() 
+                : "PENDING";
+        
         return OrderDetailResponse.builder()
                 .id(order.getId())
                 .orderNumber(order.getOrderNumber())
-                .status(order.getStatus().toString())
-                .paymentStatus(order.getPaymentStatus().toString())
+                .status(order.getStatus())
+                .paymentStatus(paymentStatusStr)
                 .subtotal(order.getSubtotal())
                 .shippingFee(order.getShippingFee())
-                .platformFee(order.getPlatformFee())
-                .discount(order.getDiscount())
+                // platformFee not present in OrderDetailResponse DTO
+                .discountAmount(order.getDiscountAmount())
                 .totalAmount(order.getTotalAmount())
                 .createdAt(order.getCreatedAt())
                 .build();

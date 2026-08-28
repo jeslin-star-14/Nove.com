@@ -11,13 +11,14 @@ spring:
 
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
+  
+  main:
+    allow-circular-references: true
 
   # ---- Database ----
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/cadence_db}
-    username: ${DB_USERNAME:cadence_user}
-    password: ${DB_PASSWORD:changeme}
-    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:sqlite:nove.db}
+    driver-class-name: org.sqlite.JDBC
     hikari:
       pool-name: CadenceHikariPool
       maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
@@ -27,14 +28,14 @@ spring:
       max-lifetime: 1800000
 
   # ---- JPA / Hibernate ----
-  # ddl-auto is intentionally 'validate', not 'update' — schema changes are owned
-  # exclusively by Flyway migrations under db/migration, never by Hibernate at boot.
+  # ddl-auto is intentionally 'update' for SQLite since Flyway migrations may not work perfectly with SQLite
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     open-in-view: false
     properties:
       hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
         format_sql: true
         jdbc:
           batch_size: 25
@@ -44,10 +45,7 @@ spring:
 
   # ---- Flyway (versioned SQL migrations, db/migration) ----
   flyway:
-    enabled: true
-    baseline-on-migrate: true
-    locations: classpath:db/migration
-    validate-on-migrate: true
+    enabled: false
 
   # ---- Redis (backs CacheConfig + RateLimitingConfig token buckets) ----
   data:

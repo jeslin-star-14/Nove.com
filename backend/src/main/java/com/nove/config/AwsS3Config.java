@@ -1,6 +1,7 @@
 package com.nove.config;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
@@ -20,8 +21,11 @@ import java.net.URI;
  * DigitalOcean Spaces, Cloudflare R2) via {@code aws.s3.endpoint} for
  * local development or self-hosted deployments — when that property is
  * blank, the SDK's default AWS endpoint resolution is used instead.
+ * 
+ * <p>This configuration is only active when aws.enabled=true
  */
 @Configuration
+@ConditionalOnProperty(name = "aws.enabled", havingValue = "true", matchIfMissing = false)
 public class AwsS3Config {
 
     @Value("${aws.access-key}")

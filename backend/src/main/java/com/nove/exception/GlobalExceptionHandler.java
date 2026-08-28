@@ -108,12 +108,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     // ---- File upload size (thrown by Spring before FileValidationUtils even runs) ----
-
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<ErrorResponse> handleMaxUploadSizeExceeded(MaxUploadSizeExceededException ex, WebRequest request) {
-        return build(ErrorCode.FILE_TOO_LARGE,
-                "Uploaded file exceeds the maximum allowed size", request, null);
-    }
+    // Note: Removed explicit handler to avoid conflict with ResponseEntityExceptionHandler
 
     // ---- Bean Validation on @RequestParam / @PathVariable ----
 

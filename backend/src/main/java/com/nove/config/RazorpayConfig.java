@@ -4,6 +4,7 @@ import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -11,14 +12,11 @@ import org.springframework.context.annotation.Configuration;
  * Configures the {@link RazorpayClient} used for creating payment
  * orders (customer checkout, seller subscription renewals) and
  * verifying payment signatures.
- *
- * <p>The API key/secret are loaded from {@code razorpay.key-id} and
- * {@code razorpay.key-secret} (environment-specific, never committed).
- * The webhook secret used to verify incoming Razorpay webhook payloads
- * is exposed separately via {@link #razorpayWebhookSecret()} since it
- * is validated manually with HMAC-SHA256 rather than through the SDK.
+ * 
+ * Only active when razorpay.enabled=true
  */
 @Configuration
+@ConditionalOnProperty(name = "razorpay.enabled", havingValue = "true", matchIfMissing = false)
 @Slf4j
 public class RazorpayConfig {
 

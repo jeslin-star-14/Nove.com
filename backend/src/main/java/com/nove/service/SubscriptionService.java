@@ -75,10 +75,10 @@ public class SubscriptionService {
 
     private SubscriptionResponse convertToResponse(SubscriptionPlan plan) {
         return SubscriptionResponse.builder()
-                .id(plan.getId())
-                .name(plan.getName())
-                .price(plan.getPrice())
-                .durationDays(plan.getDurationDays())
+                .planId(plan.getId())
+                .planName(plan.getName())
+                .planPrice(plan.getPrice())
+                .billingCycleDays(plan.getBillingCycleDays())
                 .build();
     }
 }

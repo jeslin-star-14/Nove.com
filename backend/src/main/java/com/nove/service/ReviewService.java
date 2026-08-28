@@ -32,14 +32,7 @@ public class ReviewService {
                 .map(this::convertToResponse)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                reviewPage.getNumber(),
-                reviewPage.getSize(),
-                reviewPage.getTotalElements(),
-                reviewPage.getTotalPages(),
-                reviewPage.isLast()
-        );
+        return PagedResponse.of(reviewPage, content);
     }
 
     public ReviewResponse createReview(ReviewRequest request) {

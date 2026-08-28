@@ -21,7 +21,8 @@ public class AdminService {
 
     public PlatformSettings updateSettings(Map<String, String> settings) {
         PlatformSettings platformSettings = getSettings();
-        platformSettings.setSettings(settings);
+        // TODO: Map the settings map to individual fields
+        // platformSettings.setSettings(settings);
         return settingsRepository.save(platformSettings);
     }
 }

@@ -32,14 +32,7 @@ public class SellerService {
                 .map(this::convertToSummary)
                 .toList();
 
-        return new PagedResponse<>(
-                content,
-                sellerPage.getNumber(),
-                sellerPage.getSize(),
-                sellerPage.getTotalElements(),
-                sellerPage.getTotalPages(),
-                sellerPage.isLast()
-        );
+        return PagedResponse.of(sellerPage, content);
     }
 
     public SellerProfileResponse getSellerById(Long sellerId) {
@@ -102,7 +95,7 @@ public class SellerService {
     private SellerSummaryResponse convertToSummary(SellerProfile seller) {
         return SellerSummaryResponse.builder()
                 .id(seller.getId())
-                .businessName(seller.getBusinessName())
+                .businessName(seller.getShopName())
                 .email(seller.getUser().getEmail())
                 .status(seller.getStatus().name())
                 .totalProducts(0)
@@ -114,8 +107,8 @@ public class SellerService {
     private SellerProfileResponse convertToProfileResponse(SellerProfile seller) {
         return SellerProfileResponse.builder()
                 .id(seller.getId())
-                .businessName(seller.getBusinessName())
-                .status(seller.getStatus().name())
+                .shopName(seller.getShopName())
+                .status(seller.getStatus())
                 .build();
     }
 }
