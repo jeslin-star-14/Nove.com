@@ -7,15 +7,6 @@
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/config/RazorpayConfig.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/config/SchedulerConfig.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/config/SecurityConfig.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminBannerController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminCategoryController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminCustomerController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminDashboardController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminOrderController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminReportController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminSellerController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminSettingsController.java
-/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin_temp_disabled/AdminSubscriptionController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CheckoutController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CustomerAddressController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CustomerCartController.java
