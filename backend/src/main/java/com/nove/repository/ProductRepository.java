@@ -4,6 +4,7 @@ import com.nove.entity.Product;
 import com.nove.entity.enums.ProductStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -24,19 +25,30 @@ import java.util.Optional;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
 
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
     Optional<Product> findBySlug(String slug);
 
     boolean existsBySlug(String slug);
 
     boolean existsBySku(String sku);
 
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
+    Optional<Product> findById(Long id);
+
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
     Page<Product> findBySellerProfileIdAndStatus(Long sellerProfileId, ProductStatus status, Pageable pageable);
 
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
     Page<Product> findBySellerProfileId(Long sellerProfileId, Pageable pageable);
 
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
     Page<Product> findBySubCategoryIdAndStatus(Long subCategoryId, ProductStatus status, Pageable pageable);
 
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
     Page<Product> findByStatusOrderByCreatedAtDesc(ProductStatus status, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"sellerProfile", "subCategory", "subCategory.category"})
+    Page<Product> findAll(Pageable pageable);
 
     @Query("SELECT p FROM Product p WHERE p.status = 'ACTIVE' AND p.sellerProfile.status = 'ACTIVE' " +
            "AND p.subCategory.id = :subCategoryId AND p.id <> :excludeProductId")

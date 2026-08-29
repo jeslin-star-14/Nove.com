@@ -15,6 +15,7 @@
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/SearchController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/SellerRegistrationController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/ShopController.java
+/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/seller/SellerProductController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/dto/common/AddressDto.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/dto/common/FilterDto.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/dto/common/PaginationDto.java

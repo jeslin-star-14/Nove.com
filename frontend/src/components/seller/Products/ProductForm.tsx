@@ -59,10 +59,14 @@ export function ProductForm() {
 
   const onSubmit = (data: ProductFormData) => {
     const specifications = Object.fromEntries(specs.filter((s) => s.key).map((s) => [s.key, s.value]))
-    const payload = { ...data, specifications }
-    const opts    = { onSuccess: () => navigate('/seller/products') }
-    if (isEditing) updateMutation.mutate({ id: id!, data: payload }, opts)
-    else           createMutation.mutate(payload as any, opts)
+    const payload = {
+      ...data,
+      discountedPrice: data.discountedPrice ?? undefined,
+      specifications,
+    }
+    const opts = { onSuccess: () => navigate('/seller/products') }
+    if (isEditing) updateMutation.mutate({ id: id!, data: payload as any }, opts)
+    else createMutation.mutate(payload as any, opts)
   }
 
   const isSaving = createMutation.isPending || updateMutation.isPending

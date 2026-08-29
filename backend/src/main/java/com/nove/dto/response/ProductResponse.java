@@ -23,15 +23,20 @@ import java.math.BigDecimal;
 public class ProductResponse {
 
     private Long id;
+    private String title;
     private String name;
     private String slug;
     private String brand;
     private String thumbnailUrl;
+    private String sku;
+    private String description;
 
     private BigDecimal price;
+    private BigDecimal discountedPrice;
     private BigDecimal discountPrice;
 
     private ProductStatus status;
+    private Integer stock;
     private Integer stockQuantity;
     private boolean inStock;
 

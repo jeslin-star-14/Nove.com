@@ -12,7 +12,7 @@ import { useSellerProducts, useDeleteProduct, useToggleProductStatus } from '@/h
 import { usePagination } from '@/hooks/usePagination'
 import { useDebounce } from '@/hooks/useDebounce'
 import { formatCurrency, formatDate, calculateDiscountPercent } from '@/lib/formatters'
-import type { Product } from '@/types/product.types'
+import type { Product, ProductStatus } from '@/types/product.types'
 
 const STATUS_OPTS = [
   { label: 'All', value: '' },
@@ -29,7 +29,12 @@ export function ProductList() {
   const debouncedSearch           = useDebounce(search, 400)
   const { page, size, totalPages, totalElements, setMeta, goToPage } = usePagination(12)
 
-  const { data, isLoading } = useSellerProducts({ search: debouncedSearch, status: statusFilter as any || undefined, page, size })
+  const { data, isLoading } = useSellerProducts({
+    search: debouncedSearch,
+    status: statusFilter ? (statusFilter as ProductStatus) : undefined,
+    page,
+    size_per_page: Number(size),
+  })
   const deleteMutation      = useDeleteProduct()
   const toggleMutation      = useToggleProductStatus()
 

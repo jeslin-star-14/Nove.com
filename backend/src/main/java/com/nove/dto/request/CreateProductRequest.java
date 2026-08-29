@@ -1,5 +1,6 @@
 package com.nove.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
@@ -34,6 +35,7 @@ public class CreateProductRequest {
 
     @NotBlank(message = "Product name is required")
     @Size(max = 200, message = "Product name must not exceed 200 characters")
+    @JsonAlias({"title", "name"})
     private String name;
 
     @Size(max = 2000, message = "Description must not exceed 2000 characters")
@@ -53,10 +55,12 @@ public class CreateProductRequest {
     private BigDecimal price;
 
     @DecimalMin(value = "0.0", inclusive = false, message = "Discount price must be greater than zero")
+    @JsonAlias({"discountedPrice", "discountPrice"})
     private BigDecimal discountPrice;
 
     /** Required only for products without variants — see {@link #variants}. */
     @Min(value = 0, message = "Stock quantity cannot be negative")
+    @JsonAlias({"stock", "stockQuantity"})
     private Integer stockQuantity;
 
     @Positive(message = "Weight must be a positive number")

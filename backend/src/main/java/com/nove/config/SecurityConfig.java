@@ -117,10 +117,10 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**", "/admin/**").hasRole("ADMIN")
 
                 // ── Seller only ───────────────────────────────────────────
-                .requestMatchers("/seller/**").hasRole("SELLER")
+                .requestMatchers("/seller/**", "/api/seller/**").hasRole("SELLER")
 
                 // ── Customer only ─────────────────────────────────────────
-                .requestMatchers("/customer/**").hasRole("CUSTOMER")
+                .requestMatchers("/customer/**", "/api/customer/**").hasRole("CUSTOMER")
 
                 // ── Shared authenticated endpoints (notifications, files) ─
                 .requestMatchers("/notifications/**", "/files/**").authenticated()

@@ -24,6 +24,7 @@ import java.util.List;
 public class ProductDetailResponse {
 
     private Long id;
+    private String title;
     private String name;
     private String slug;
     private String description;
@@ -31,7 +32,9 @@ public class ProductDetailResponse {
     private String sku;
 
     private BigDecimal price;
+    private BigDecimal discountedPrice;
     private BigDecimal discountPrice;
+    private Integer stock;
     private Integer stockQuantity;
     private BigDecimal weight;
 

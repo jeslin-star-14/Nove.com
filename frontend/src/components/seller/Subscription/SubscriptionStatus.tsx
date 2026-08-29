@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import {
   MdCardMembership, MdCheckCircle, MdWarning, MdBlock,
-  MdHistory, MdPayment, MdAutoRenew,
+  MdHistory, MdPayment, MdAutorenew,
 } from 'react-icons/md'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
@@ -39,12 +39,12 @@ export function SubscriptionStatus() {
   const handleRenew = async (plan: SubscriptionPlan) => {
     setPaying(plan.id)
     try {
-      const { data } = await paymentService.createSubscriptionOrder({ orderId: plan.id })
-      const rzpData  = data.data
+      const { data } = await paymentService.createSubscriptionOrder(plan.id)
+      const rzpData = data.data
 
       await pay({
-        orderId:       plan.id,
-        orderCode:     `SUB-${plan.id.slice(-8).toUpperCase()}`,
+        orderId: plan.id,
+        orderCode: `SUB-${plan.id.slice(-8).toUpperCase()}`,
         onSuccess: async (paymentId) => {
           // Backend verifies and activates subscription
           setPlanModal(false)
@@ -115,7 +115,7 @@ export function SubscriptionStatus() {
           {subscription.daysRemaining <= 7 && subscription.status === 'ACTIVE' && (
             <div className="mt-4 flex items-center gap-3">
               <p className="text-sm flex-1">Renew early to avoid service interruption.</p>
-              <Button size="sm" variant="secondary" icon={<MdAutoRenew size={16} />} onClick={() => setPlanModal(true)}>
+              <Button size="sm" variant="secondary" icon={<MdAutorenew size={16} />} onClick={() => setPlanModal(true)}>
                 Renew Now
               </Button>
             </div>

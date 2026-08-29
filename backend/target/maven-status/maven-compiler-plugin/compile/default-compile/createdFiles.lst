@@ -97,6 +97,7 @@ com/nove/dto/response/CustomerSummaryResponse$CustomerSummaryResponseBuilder.cla
 com/nove/config/RazorpayConfig.class
 com/nove/entity/CartItem$CartItemBuilder.class
 com/nove/entity/RefreshToken$RefreshTokenBuilder.class
+com/nove/controller/seller/SellerProductController.class
 com/nove/entity/Coupon.class
 com/nove/dto/response/AnalyticsResponse$DataPoint.class
 com/nove/entity/Coupon$DiscountType.class
