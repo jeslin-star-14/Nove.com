@@ -95,9 +95,16 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // ── Public endpoints ──────────────────────────────────────
                 .requestMatchers(
+                    "/api/auth/**",
                     "/auth/**",
-                    "/public/**",
+                    "/api/products/**",
                     "/products/**",
+                    "/api/public/**",
+                    "/public/**",
+                    "/api/categories/**",
+                    "/categories/**",
+                    "/api/search/**",
+                    "/search/**",
                     "/actuator/health",
                     "/actuator/info"
                 ).permitAll()

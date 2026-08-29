@@ -18,15 +18,16 @@ export default function App() {
   const { accessToken, isAuthenticated, updateUser, logout } = useAuthStore()
 
   useEffect(() => {
-    if (!accessToken || !isAuthenticated) return
+    // Skip /me call for now - endpoint not implemented yet
+    // if (!accessToken || !isAuthenticated) return
 
-    authService
-      .getMe()
-      .then(({ data }) => updateUser(data.data))
-      .catch(() => {
-        // Token invalid/expired and refresh failed — clear local session
-        logout()
-      })
+    // authService
+    //   .getMe()
+    //   .then(({ data }) => updateUser(data.data))
+    //   .catch(() => {
+    //     // Token invalid/expired and refresh failed — clear local session
+    //     logout()
+    //   })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

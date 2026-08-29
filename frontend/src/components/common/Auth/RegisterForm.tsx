@@ -44,9 +44,14 @@ export function RegisterForm() {
 
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
         <Input
-          label="Full Name" required placeholder="John Doe"
+          label="First Name" required placeholder="John"
           leftIcon={<MdPerson size={18} />}
-          {...register('fullName')} error={errors.fullName?.message}
+          {...register('firstName')} error={errors.firstName?.message}
+        />
+        <Input
+          label="Last Name" required placeholder="Doe"
+          leftIcon={<MdPerson size={18} />}
+          {...register('lastName')} error={errors.lastName?.message}
         />
         <Input
           label="Email Address" type="email" required placeholder="you@example.com"
@@ -54,9 +59,9 @@ export function RegisterForm() {
           {...register('email')} error={errors.email?.message}
         />
         <Input
-          label="Mobile Number" required placeholder="9876543210"
+          label="Phone Number" required placeholder="9876543210"
           leftIcon={<MdPhone size={18} />}
-          {...register('mobileNumber')} error={errors.mobileNumber?.message}
+          {...register('phone')} error={errors.phone?.message}
         />
 
         <div>

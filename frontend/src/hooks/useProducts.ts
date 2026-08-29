@@ -40,7 +40,8 @@ export function useFeaturedProducts(limit = 12) {
     queryKey: [...PRODUCT_KEYS.all, 'featured', limit],
     queryFn: async () => {
       const { data } = await productService.getFeaturedProducts(limit)
-      return data.data
+      // Backend returns PagedResponse with content array
+      return data.data.content || []
     },
     staleTime: 5 * 60_000,
   })

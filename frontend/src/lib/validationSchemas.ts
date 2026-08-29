@@ -16,9 +16,10 @@ const passwordSchema = z
 
 export const registerSchema = z
   .object({
-    fullName: z.string().min(2, 'Full name must be at least 2 characters').max(100),
+    firstName: z.string().min(2, 'First name must be at least 2 characters').max(100),
+    lastName: z.string().min(2, 'Last name must be at least 2 characters').max(100),
     email: z.string().email('Enter a valid email'),
-    mobileNumber: z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number'),
+    phone: z.string().regex(/^[+]?[0-9]{10,15}$/, 'Enter a valid phone number (10-15 digits)'),
     password: passwordSchema,
     confirmPassword: z.string(),
   })

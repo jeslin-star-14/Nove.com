@@ -24,13 +24,13 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-3 mt-5">
               {[
-                { icon: FaFacebook, href: '#' },
-                { icon: FaInstagram, href: '#' },
-                { icon: FaTwitter, href: '#' },
-                { icon: FaYoutube, href: '#' },
-              ].map(({ icon: Icon, href }) => (
+                { icon: FaFacebook, href: '#', label: 'facebook' },
+                { icon: FaInstagram, href: '#', label: 'instagram' },
+                { icon: FaTwitter, href: '#', label: 'twitter' },
+                { icon: FaYoutube, href: '#', label: 'youtube' },
+              ].map(({ icon: Icon, href, label }) => (
                 <a
-                  key={href}
+                  key={label}
                   href={href}
                   className="w-9 h-9 rounded-lg bg-secondary-700 flex items-center justify-center text-secondary-300 hover:bg-primary-600 hover:text-white transition-colors"
                 >
