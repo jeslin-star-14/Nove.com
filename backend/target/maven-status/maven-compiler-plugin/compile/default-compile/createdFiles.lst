@@ -143,6 +143,7 @@ com/nove/entity/Payment$PaymentBuilder.class
 com/nove/controller/public_api/AuthController.class
 com/nove/dto/response/CheckoutSummaryResponse$CheckoutSummaryResponseBuilder.class
 com/nove/dto/request/CategoryRequest.class
+com/nove/controller/admin/AdminSellerController.class
 com/nove/dto/request/CreateProductRequest$ProductVariantRequest.class
 com/nove/repository/SubCategoryRepository.class
 com/nove/dto/response/CartResponse$CartItemDto.class

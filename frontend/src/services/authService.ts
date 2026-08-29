@@ -3,7 +3,7 @@ import type { ApiResponse } from '@/types/api.types'
 import type {
   AuthResponse, LoginRequest, RegisterRequest,
   ForgotPasswordRequest, ResetPasswordRequest,
-  ChangePasswordRequest, RefreshTokenRequest, EmailVerifyRequest,
+  ChangePasswordRequest, RefreshTokenRequest, EmailVerifyRequest, AuthUser,
 } from '@/types/auth.types'
 
 const BASE = '/auth'
@@ -37,5 +37,5 @@ export const authService = {
     apiClient.post<ApiResponse>(`${BASE}/resend-verification`, { email }),
 
   getMe: () =>
-    apiClient.get<ApiResponse<AuthResponse['user']>>(`${BASE}/me`),
+    apiClient.get<ApiResponse<AuthUser>>(`${BASE}/me`),
 }

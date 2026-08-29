@@ -8,6 +8,7 @@
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/config/RazorpayConfig.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/config/SchedulerConfig.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/config/SecurityConfig.java
+/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/admin/AdminSellerController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/AuthController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/CategoryController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/ProductController.java

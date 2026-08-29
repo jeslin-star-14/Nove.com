@@ -63,15 +63,19 @@ export default function SellerRegisterPage() {
   const onSubmit = async (data: SellerRegisterFormData) => {
     setSubmitting(true)
     try {
-      await sellerService.register(data)
-
-      // Upload documents after registration
-      const formData = new FormData()
-      Object.entries(docs).forEach(([key, doc]) => { if (doc) formData.append(key, doc.file) })
-      formData.append('email', data.email)
-      if ([...formData.keys()].length > 1) {
-        await sellerService.uploadDocuments(formData)
-      }
+      const nameParts = data.fullName.trim().split(/\s+/)
+      await sellerService.register({
+        firstName: nameParts[0],
+        lastName: nameParts.slice(1).join(' ') || nameParts[0],
+        email: data.email,
+        phone: data.mobileNumber,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+        shopName: data.shopName,
+        description: data.businessAddress,
+        businessType: data.businessType,
+        taxId: data.gstNumber || data.panNumber || 'PENDING',
+      })
 
       toast.success('Application submitted! We will review and notify you via email.')
       navigate('/login')

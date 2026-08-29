@@ -6,6 +6,7 @@ import { useFeaturedProducts } from '@/hooks/useProducts'
 import { SectionLoader } from '@/components/ui/Spinner'
 import { StarRating } from '@/components/ui/StarRating'
 import { formatCurrency, calculateDiscountPercent } from '@/lib/formatters'
+import type { Product } from '@/types/product.types'
 
 /**
  * Reveals its children once they scroll into view, rather than animating everything on
@@ -119,7 +120,7 @@ export default function HomePage() {
             <SectionLoader />
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {(featured ?? []).map((product, i) => (
+              {(featured ?? []).map((product: Product, i: number) => (
                 <ProductCard key={product.id} product={product} index={i} />
               ))}
             </div>

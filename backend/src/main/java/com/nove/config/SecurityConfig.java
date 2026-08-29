@@ -114,7 +114,7 @@ public class SecurityConfig {
                 ).permitAll()
 
                 // ── Super Admin only ──────────────────────────────────────
-                .requestMatchers("/admin/**").hasRole("SUPER_ADMIN")
+                .requestMatchers("/api/admin/**", "/admin/**").hasRole("ADMIN")
 
                 // ── Seller only ───────────────────────────────────────────
                 .requestMatchers("/seller/**").hasRole("SELLER")

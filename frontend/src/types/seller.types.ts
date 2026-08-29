@@ -53,24 +53,16 @@ export interface SellerProfile {
 }
 
 export interface SellerRegisterRequest {
-  fullName: string
+  firstName: string
+  lastName: string
   email: string
-  mobileNumber: string
+  phone: string
   password: string
   confirmPassword: string
   shopName: string
-  businessAddress: string
-  businessCity: string
-  businessState: string
-  businessPincode: string
   businessType: BusinessType
-  gstNumber?: string
-  panNumber?: string
-  businessRegistrationNumber?: string
-  bankAccountHolderName: string
-  bankAccountNumber: string
-  bankIfscCode: string
-  bankName: string
+  description?: string
+  taxId: string
 }
 
 export interface SellerSummary {

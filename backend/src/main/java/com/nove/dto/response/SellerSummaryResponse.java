@@ -13,6 +13,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class SellerSummaryResponse {
     private Long id;
+    private String shopName;
+    private String fullName;
     private String businessName;
     private String email;
     private String status;

@@ -61,10 +61,10 @@ apiClient.interceptors.response.use(
         const refreshToken = useAuthStore.getState().refreshToken
         if (!refreshToken) throw new Error('No refresh token')
 
-        const { data } = await axios.post(`${BASE_URL}/auth/refresh`, { refreshToken })
-        const newToken: string = data.data.tokens.accessToken
+        const { data } = await axios.post(`${BASE_URL}/auth/refresh-token`, { refreshToken })
+        const newToken: string = data.data.accessToken
 
-        useAuthStore.getState().setTokens(newToken, data.data.tokens.refreshToken)
+        useAuthStore.getState().setTokens(newToken, data.data.refreshToken ?? refreshToken)
         originalRequest.headers.Authorization = `Bearer ${newToken}`
         processQueue(null, newToken)
 

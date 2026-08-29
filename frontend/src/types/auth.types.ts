@@ -1,4 +1,4 @@
-export type UserRole = 'ROLE_SUPER_ADMIN' | 'ROLE_SELLER' | 'ROLE_CUSTOMER'
+export type UserRole = 'ADMIN' | 'SELLER' | 'CUSTOMER'
 export type UserStatus = 'ACTIVE' | 'INACTIVE' | 'BLOCKED' | 'SUSPENDED' | 'PENDING_VERIFICATION'
 
 export interface AuthUser {
@@ -19,8 +19,15 @@ export interface AuthTokens {
 }
 
 export interface AuthResponse {
-  user: AuthUser
-  tokens: AuthTokens
+  userId: string
+  email: string
+  firstName: string
+  lastName: string
+  role: UserRole
+  accessToken: string
+  refreshToken?: string
+  expiresIn: number
+  tokenType: string
 }
 
 export interface LoginRequest {
@@ -29,9 +36,10 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-  fullName: string
+  firstName: string
+  lastName: string
   email: string
-  mobileNumber: string
+  phone: string
   password: string
   confirmPassword: string
 }

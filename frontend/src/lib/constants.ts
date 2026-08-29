@@ -2,9 +2,9 @@ export const APP_NAME = 'NOVE'
 export const APP_TAGLINE = 'Curated Fashion, In Step With You'
 
 export const ROLES = {
-  ADMIN: 'ROLE_SUPER_ADMIN',
-  SELLER: 'ROLE_SELLER',
-  CUSTOMER: 'ROLE_CUSTOMER',
+  ADMIN: 'ADMIN',
+  SELLER: 'SELLER',
+  CUSTOMER: 'CUSTOMER',
 } as const
 
 export const ORDER_STATUS_LABELS: Record<string, string> = {

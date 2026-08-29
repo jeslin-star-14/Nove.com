@@ -34,6 +34,7 @@ public class SellerService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    @Transactional(readOnly = true)
     public PagedResponse<SellerSummaryResponse> getAllSellers(int page, int size) {
         Page<SellerProfile> sellerPage = sellerProfileRepository.findAll(PageRequest.of(page, size, Sort.by("createdAt").descending()));
         
@@ -44,6 +45,16 @@ public class SellerService {
         return PagedResponse.of(sellerPage, content);
     }
 
+    @Transactional(readOnly = true)
+    public PagedResponse<SellerSummaryResponse> getAllSellersByStatus(SellerStatus status, org.springframework.data.domain.Pageable pageable) {
+        Page<SellerProfile> sellerPage = sellerProfileRepository.findByStatus(status, pageable);
+        List<SellerSummaryResponse> content = sellerPage.getContent().stream()
+                .map(this::convertToSummary)
+                .toList();
+        return PagedResponse.of(sellerPage, content);
+    }
+
+    @Transactional(readOnly = true)
     public SellerProfileResponse getSellerById(Long sellerId) {
         SellerProfile seller = sellerProfileRepository.findById(sellerId)
                 .orElseThrow(() -> new BusinessException("Seller not found"));
@@ -114,12 +125,20 @@ public class SellerService {
 
     @Transactional
     public SellerProfileResponse approveSeller(Long sellerId) {
-        throw new BusinessException("Seller approval not yet implemented");
+        SellerProfile seller = sellerProfileRepository.findById(sellerId)
+            .orElseThrow(() -> new BusinessException("Seller not found"));
+        seller.setStatus(SellerStatus.ACTIVE);
+        seller.setRejectionReason(null);
+        return convertToProfileResponse(sellerProfileRepository.save(seller));
     }
 
     @Transactional
     public void rejectSeller(Long sellerId, RejectSellerRequest request) {
-        throw new BusinessException("Seller rejection not yet implemented");
+        SellerProfile seller = sellerProfileRepository.findById(sellerId)
+            .orElseThrow(() -> new BusinessException("Seller not found"));
+        seller.setStatus(SellerStatus.REJECTED);
+        seller.setRejectionReason(request.getReason());
+        sellerProfileRepository.save(seller);
     }
 
     @Transactional
@@ -161,6 +180,8 @@ public class SellerService {
     private SellerSummaryResponse convertToSummary(SellerProfile seller) {
         return SellerSummaryResponse.builder()
                 .id(seller.getId())
+            .shopName(seller.getShopName())
+            .fullName(seller.getUser().getFirstName() + " " + seller.getUser().getLastName())
                 .businessName(seller.getShopName())
                 .email(seller.getUser().getEmail())
                 .status(seller.getStatus().name())
@@ -173,8 +194,25 @@ public class SellerService {
     private SellerProfileResponse convertToProfileResponse(SellerProfile seller) {
         return SellerProfileResponse.builder()
                 .id(seller.getId())
+            .userId(seller.getUser().getId())
                 .shopName(seller.getShopName())
+            .shopSlug(seller.getShopSlug())
+            .description(seller.getDescription())
+            .email(seller.getUser().getEmail())
+            .phone(seller.getUser().getPhone())
+            .businessType(seller.getBusinessType())
+            .taxId(seller.getTaxId())
                 .status(seller.getStatus())
+            .rejectionReason(seller.getRejectionReason())
+            .documentUrls(seller.getDocumentUrls())
+            .bankAccountHolderName(seller.getBankAccountHolderName())
+            .bankAccountNumber(seller.getBankAccountNumber())
+            .bankIfscCode(seller.getBankIfscCode())
+            .bankName(seller.getBankName())
+            .averageRating(seller.getAverageRating())
+            .totalReviews(seller.getTotalReviews())
+            .totalProductsSold(seller.getTotalProductsSold())
+            .createdAt(seller.getCreatedAt())
                 .build();
     }
 }

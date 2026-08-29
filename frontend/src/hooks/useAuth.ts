@@ -16,11 +16,19 @@ export function useAuth() {
   const loginMutation = useMutation({
     mutationFn: (data: LoginRequest) => authService.login(data),
     onSuccess: ({ data }) => {
-      const { user, tokens } = data.data
-      setAuth(user, tokens.accessToken, tokens.refreshToken)
-      toast.success(`Welcome back, ${user.fullName.split(' ')[0]}!`)
-      if (user.role === ROLES.ADMIN) navigate('/admin')
-      else if (user.role === ROLES.SELLER) navigate('/seller')
+      const response = data.data
+      const user = {
+        id: response.userId,
+        fullName: `${response.firstName} ${response.lastName}`.trim(),
+        email: response.email,
+        role: response.role,
+        status: 'ACTIVE' as const,
+        emailVerified: true,
+      }
+      setAuth(user, response.accessToken, response.refreshToken ?? '')
+      toast.success(`Welcome back, ${response.firstName}!`)
+      if (response.role === ROLES.ADMIN) navigate('/admin')
+      else if (response.role === ROLES.SELLER) navigate('/seller')
       else navigate('/customer')
     },
     onError: (err: any) => {
