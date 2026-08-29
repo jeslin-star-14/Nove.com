@@ -4,12 +4,12 @@ import type { Review, ReviewRequest, ReviewSummary } from '@/types/review.types'
 
 export const reviewService = {
   getProductReviews: (productId: string, page = 0, size = 10) =>
-    apiClient.get<ApiResponse<PagedResponse<Review>>>(`/public/products/${productId}/reviews`, {
+    apiClient.get<ApiResponse<PagedResponse<Review>>>(`/products/${productId}/reviews`, {
       params: { page, size },
     }),
 
   getProductReviewSummary: (productId: string) =>
-    apiClient.get<ApiResponse<ReviewSummary>>(`/public/products/${productId}/reviews/summary`),
+    apiClient.get<ApiResponse<ReviewSummary>>(`/products/${productId}/reviews/summary`),
 
   submitReview: (data: ReviewRequest) =>
     apiClient.post<ApiResponse<Review>>('/customer/reviews', data),

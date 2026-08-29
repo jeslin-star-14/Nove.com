@@ -26,7 +26,7 @@ export function ProductForm() {
   const createMutation = useCreateProduct()
   const updateMutation = useUpdateProduct()
 
-  const [selectedCategory, setSelectedCategory] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<number | ''>('')
   const [specs, setSpecs] = useState<{ key: string; value: string }[]>([{ key: '', value: '' }])
   const [uploadedImages, setUploadedImages] = useState<string[]>([])
 
@@ -50,6 +50,7 @@ export function ProductForm() {
   }, [existing, isEditing, reset])
 
   const categories: Category[] = categoriesData ?? []
+  console.log('📦 Categories loaded:', categories) // Debug log
   const subCategories = categories.find((c) => c.id === selectedCategory)?.subCategories ?? []
 
   const addSpec    = () => setSpecs((s) => [...s, { key: '', value: '' }])
@@ -59,11 +60,22 @@ export function ProductForm() {
 
   const onSubmit = (data: ProductFormData) => {
     const specifications = Object.fromEntries(specs.filter((s) => s.key).map((s) => [s.key, s.value]))
+    
+    // Map frontend fields to backend expectations
     const payload = {
-      ...data,
-      discountedPrice: data.discountedPrice ?? undefined,
+      name: data.title,  // Backend expects 'name', not 'title'
+      description: data.description,
+      brand: data.brand,
+      sku: data.sku,
+      price: data.price,
+      discountPrice: data.discountedPrice ?? undefined,  // Backend expects 'discountPrice'
+      stockQuantity: data.stock,  // Backend expects 'stockQuantity'
+      subCategoryId: data.categoryId,  // Using categoryId as subCategoryId for now
       specifications,
+      deliveryCharge: data.deliveryCharge,
+      estimatedDeliveryDays: data.estimatedDeliveryDays,
     }
+    
     const opts = { onSuccess: () => navigate('/seller/products') }
     if (isEditing) updateMutation.mutate({ id: id!, data: payload as any }, opts)
     else createMutation.mutate(payload as any, opts)
@@ -94,16 +106,20 @@ export function ProductForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select
               label="Category" required
-              options={categories.map((c) => ({ label: c.name, value: c.id }))}
-              value={selectedCategory}
-              onChange={(e) => { setSelectedCategory(e.target.value); setValue('categoryId', e.target.value) }}
+              options={categories.map((c) => ({ label: c.name, value: String(c.id) }))}
+              value={String(selectedCategory)}
+              onChange={(e) => { 
+                const val = e.target.value ? Number(e.target.value) : '';
+                setSelectedCategory(val); 
+                setValue('categoryId', val as any);
+              }}
               error={errors.categoryId?.message}
               placeholder="Select category…"
             />
             {subCategories.length > 0 && (
               <Select
                 label="Subcategory"
-                options={subCategories.map((s) => ({ label: s.name, value: s.id }))}
+                options={subCategories.map((s) => ({ label: s.name, value: String(s.id) }))}
                 {...register('subCategoryId')}
                 placeholder="Select subcategory…"
               />

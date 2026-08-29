@@ -45,7 +45,7 @@ export const productService = {
     apiClient.delete<ApiResponse>(`/seller/products/${id}`),
 
   toggleProductStatus: (id: string, active: boolean) =>
-    apiClient.patch<ApiResponse<Product>>(`/seller/products/${id}/status`, { active }),
+    apiClient.patch<ApiResponse<Product>>(`/seller/products/${id}/status?active=${active}`),
 
   uploadProductImages: (productId: string, files: FormData) =>
     uploadClient.post<ApiResponse<Product>>(`/seller/products/${productId}/images`, files, {

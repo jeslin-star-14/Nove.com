@@ -26,11 +26,13 @@ com/nove/dto/response/PagedResponse.class
 com/nove/security/CustomAuthenticationEntryPoint.class
 com/nove/entity/OrderItem$OrderItemBuilder.class
 com/nove/entity/SellerSubscription.class
+com/nove/controller/customer/CustomerOrderController.class
 com/nove/dto/response/OrderDetailResponse$OrderItemDto$OrderItemDtoBuilder.class
 com/nove/dto/request/ForgotPasswordRequest$ForgotPasswordRequestBuilder.class
 com/nove/dto/response/SellerSummaryResponse.class
 com/nove/entity/BaseEntity.class
 com/nove/entity/PlatformSettings$PlatformSettingsBuilder.class
+com/nove/controller/seller/SellerDashboardController.class
 com/nove/dto/request/CouponRequest$CouponRequestBuilder.class
 com/nove/service/WishlistService.class
 com/nove/dto/response/SubscriptionResponse$SubscriptionResponseBuilder.class
@@ -65,6 +67,7 @@ com/nove/repository/AddressRepository.class
 com/nove/dto/request/CheckoutRequest.class
 com/nove/dto/response/NotificationResponse.class
 com/nove/dto/response/CategoryResponse$CategoryResponseBuilder.class
+com/nove/controller/customer/CustomerProfileController.class
 com/nove/exception/ErrorResponse.class
 com/nove/entity/AddressSnapshot.class
 com/nove/exception/ErrorResponse$FieldError$FieldErrorBuilder.class
@@ -179,6 +182,7 @@ com/nove/dto/response/OrderDetailResponse.class
 com/nove/repository/OrderItemRepository.class
 com/nove/dto/response/BannerResponse.class
 com/nove/controller/public_api/CategoryController.class
+com/nove/controller/seller/SellerProfileController.class
 com/nove/service/SearchService.class
 com/nove/exception/SubscriptionExpiredException.class
 com/nove/repository/SellerProfileRepository.class
@@ -231,6 +235,7 @@ com/nove/repository/CouponRepository.class
 com/nove/repository/ProductRepository.class
 com/nove/service/ProductService.class
 com/nove/entity/AuditLog.class
+com/nove/controller/customer/CustomerCartController.class
 com/nove/dto/common/AddressDto.class
 com/nove/config/AwsS3Config.class
 com/nove/dto/request/PasswordResetRequest.class

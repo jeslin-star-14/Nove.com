@@ -1,7 +1,7 @@
 export type ProductStatus = 'ACTIVE' | 'INACTIVE' | 'DELETED' | 'BLOCKED' | 'OUT_OF_STOCK'
 
 export interface Category {
-  id: string
+  id: number
   name: string
   slug: string
   description?: string

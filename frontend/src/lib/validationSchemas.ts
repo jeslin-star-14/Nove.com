@@ -104,8 +104,10 @@ export const productSchema = z.object({
     .optional()
     .nullable(),
   stock: z.number({ invalid_type_error: 'Stock must be a number' }).int().min(0),
-  categoryId: z.string().min(1, 'Category is required'),
-  subCategoryId: z.string().optional(),
+  categoryId: z.union([z.string(), z.number()]).refine((val) => val !== '' && val !== null, {
+    message: 'Category is required',
+  }),
+  subCategoryId: z.union([z.string(), z.number()]).optional(),
   deliveryCharge: z.number().min(0).optional(),
   estimatedDeliveryDays: z.number().int().min(1).max(30).optional(),
 })

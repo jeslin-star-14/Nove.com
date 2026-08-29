@@ -4,11 +4,11 @@ import type { Category, SubCategory } from '@/types/product.types'
 
 export const categoryService = {
   getAllCategories: () =>
-    apiClient.get<ApiResponse<Category[]>>('/public/categories'),
+    apiClient.get<ApiResponse<Category[]>>('/categories'),
 
   getCategoryById: (id: string) =>
-    apiClient.get<ApiResponse<Category>>(`/public/categories/${id}`),
+    apiClient.get<ApiResponse<Category>>(`/categories/${id}`),
 
   getSubCategories: (categoryId: string) =>
-    apiClient.get<ApiResponse<SubCategory[]>>(`/public/categories/${categoryId}/subcategories`),
+    apiClient.get<ApiResponse<SubCategory[]>>(`/categories/${categoryId}/subcategories`),
 }

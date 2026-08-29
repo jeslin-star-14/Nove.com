@@ -48,7 +48,13 @@ export function useAuth() {
   })
 
   const logoutMutation = useMutation({
-    mutationFn: () => authService.logout(),
+    mutationFn: () => {
+      const refreshToken = useAuthStore.getState().refreshToken
+      if (refreshToken) {
+        return authService.logout(refreshToken)
+      }
+      return Promise.resolve()
+    },
     onSettled: () => {
       storeLogout()
       clearCart()

@@ -40,3 +40,15 @@ logging:
   level:
     com.nove: DEBUG
     org.springframework.security: DEBUG
+
+# Disable Redis for local development
+  data:
+    redis:
+      repositories:
+        enabled: false
+  cache:
+    type: none
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration

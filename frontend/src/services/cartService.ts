@@ -9,10 +9,10 @@ export const cartService = {
     apiClient.get<ApiResponse<Cart>>(BASE),
 
   addItem: (data: AddToCartRequest) =>
-    apiClient.post<ApiResponse<Cart>>(`${BASE}/items`, data),
+    apiClient.post<ApiResponse<Cart>>(`${BASE}/items?productId=${data.productId}&quantity=${data.quantity || 1}`),
 
   updateItem: (itemId: string, data: UpdateCartItemRequest) =>
-    apiClient.put<ApiResponse<Cart>>(`${BASE}/items/${itemId}`, data),
+    apiClient.put<ApiResponse<Cart>>(`${BASE}/items/${itemId}?quantity=${data.quantity}`),
 
   removeItem: (itemId: string) =>
     apiClient.delete<ApiResponse<Cart>>(`${BASE}/items/${itemId}`),

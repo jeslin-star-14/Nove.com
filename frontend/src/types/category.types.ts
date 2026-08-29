@@ -1,6 +1,6 @@
 // ─── Category ─────────────────────────────────────────────────────────────────
 export interface Category {
-  id: string
+  id: number
   name: string
   slug: string
   description?: string
@@ -46,7 +46,7 @@ export interface SubCategoryRequest {
 
 // ─── Flat option (for dropdowns) ──────────────────────────────────────────────
 export interface CategoryOption {
-  id: string
+  id: number
   name: string
   slug: string
   subCategories: { id: string; name: string; slug: string }[]

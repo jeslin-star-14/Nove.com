@@ -15,8 +15,8 @@ export const authService = {
   register: (data: RegisterRequest) =>
     apiClient.post<ApiResponse<AuthResponse>>(`${BASE}/register`, data),
 
-  logout: () =>
-    apiClient.post<ApiResponse>(`${BASE}/logout`),
+  logout: (refreshToken: string) =>
+    apiClient.post<ApiResponse>(`${BASE}/logout`, { refreshToken }),
 
   refreshToken: (data: RefreshTokenRequest) =>
     apiClient.post<ApiResponse<AuthResponse>>(`${BASE}/refresh`, data),
