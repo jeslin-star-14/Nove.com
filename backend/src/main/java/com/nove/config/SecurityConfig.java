@@ -103,10 +103,14 @@ public class SecurityConfig {
                     "/public/**",
                     "/api/categories/**",
                     "/categories/**",
+                    "/api/sellers/register",
+                    "/sellers/register",
                     "/api/search/**",
                     "/search/**",
                     "/actuator/health",
-                    "/actuator/info"
+                    "/actuator/info",
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**"
                 ).permitAll()
 
                 // ── Super Admin only ──────────────────────────────────────

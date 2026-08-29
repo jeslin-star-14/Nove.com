@@ -9,7 +9,7 @@ export const sellerService = {
 
   // ─── Registration ─────────────────────────────────────────────────────────
   register: (data: SellerRegisterRequest) =>
-    apiClient.post<ApiResponse>('/public/sellers/register', data),
+    apiClient.post<ApiResponse>('/sellers/register', data),
 
   uploadDocuments: (formData: FormData) =>
     uploadClient.post<ApiResponse>('/public/sellers/documents', formData, {

@@ -1,5 +1,6 @@
 package com.nove.service;
 
+import com.nove.dto.request.RegisterRequest;
 import com.nove.dto.response.PagedResponse;
 import com.nove.dto.request.BlockSellerRequest;
 import com.nove.dto.request.RejectSellerRequest;
@@ -8,12 +9,18 @@ import com.nove.dto.response.SellerDashboardResponse;
 import com.nove.dto.response.SellerProfileResponse;
 import com.nove.dto.response.SellerSummaryResponse;
 import com.nove.entity.SellerProfile;
+import com.nove.entity.User;
+import com.nove.entity.enums.Role;
+import com.nove.entity.enums.SellerStatus;
+import com.nove.entity.enums.UserStatus;
 import com.nove.exception.BusinessException;
 import com.nove.repository.SellerProfileRepository;
+import com.nove.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +31,8 @@ import java.util.List;
 public class SellerService {
 
     private final SellerProfileRepository sellerProfileRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public PagedResponse<SellerSummaryResponse> getAllSellers(int page, int size) {
         Page<SellerProfile> sellerPage = sellerProfileRepository.findAll(PageRequest.of(page, size, Sort.by("createdAt").descending()));
@@ -43,7 +52,64 @@ public class SellerService {
 
     @Transactional
     public SellerProfileResponse registerSeller(SellerRegisterRequest request) {
-        throw new BusinessException("Seller registration not yet implemented");
+        // Check if email already exists
+        if (!isEmailAvailable(request.getEmail())) {
+            throw new BusinessException("Email is already registered");
+        }
+
+        // Create user account with SELLER role
+        RegisterRequest userRequest = RegisterRequest.builder()
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .email(request.getEmail())
+                .phone(request.getPhone())
+                .password(request.getPassword())
+                .confirmPassword(request.getConfirmPassword())
+                .build();
+
+        // Register the user (will be created with CUSTOMER role by default, we'll update it)
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseGet(() -> {
+                    User newUser = User.builder()
+                            .firstName(request.getFirstName())
+                            .lastName(request.getLastName())
+                            .email(request.getEmail())
+                            .phone(request.getPhone())
+                            .password(passwordEncoder.encode(request.getPassword()))
+                            .role(Role.SELLER)
+                            .status(UserStatus.ACTIVE)
+                            .emailVerified(false)
+                            .build();
+                    return userRepository.save(newUser);
+                });
+
+        // Create shop slug from shop name
+        String shopSlug = request.getShopName()
+                .toLowerCase()
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-+|-+$", "");
+
+        // Ensure unique slug
+        String finalSlug = shopSlug;
+        int counter = 1;
+        while (sellerProfileRepository.findByShopSlug(finalSlug).isPresent()) {
+            finalSlug = shopSlug + "-" + counter++;
+        }
+
+        // Create seller profile
+        SellerProfile sellerProfile = SellerProfile.builder()
+                .user(user)
+                .shopName(request.getShopName())
+                .shopSlug(finalSlug)
+                .description(request.getDescription())
+                .businessType(request.getBusinessType())
+                .taxId(request.getTaxId())
+                .status(SellerStatus.PENDING_APPROVAL)
+                .build();
+
+        SellerProfile savedProfile = sellerProfileRepository.save(sellerProfile);
+
+        return convertToProfileResponse(savedProfile);
     }
 
     @Transactional
