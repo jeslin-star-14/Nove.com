@@ -41,19 +41,25 @@ export interface ProductVariant {
 export interface Product {
   id: string
   title: string
+  name: string // Backend returns both title and name
   description: string
   brand: string
   sku: string
+  slug?: string
+  thumbnailUrl?: string // Backend returns this for list endpoints
   price: number
   discountedPrice?: number
+  discountPrice?: number // Backend alias
   discountPercent?: number
   stock: number
+  stockQuantity?: number // Backend alias
   status: ProductStatus
+  inStock?: boolean
   categoryId: string
   categoryName: string
   subCategoryId?: string
   subCategoryName?: string
-  images: ProductImage[]
+  images: ProductImage[] // Only available in detail endpoint
   variants: ProductVariant[]
   specifications: Record<string, string>
   deliveryCharge: number
@@ -93,13 +99,12 @@ export interface ProductFilterParams {
   brand?: string
   minPrice?: number
   maxPrice?: number
-  size?: string
+  size?: number // Spring Boot pagination parameter
   color?: string
   sellerId?: string
   status?: ProductStatus
   sort?: 'price_asc' | 'price_desc' | 'newest' | 'rating' | 'popular'
   page?: number
-  size_per_page?: number
 }
 
 export interface ProductReview {

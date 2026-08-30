@@ -12,6 +12,7 @@
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CustomerCartController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CustomerOrderController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CustomerProfileController.java
+/Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/customer/CustomerWishlistController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/AuthController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/CategoryController.java
 /Users/jeslinjp/Documents/my_projects/Nove.com/backend/src/main/java/com/nove/controller/public_api/ProductController.java

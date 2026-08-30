@@ -54,9 +54,9 @@ function ProductCard({ product, index }: { product: any; index: number }) {
         className="block bg-white rounded-2xl border border-ink/5 shadow-card overflow-hidden hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200 group"
       >
         <div className="relative aspect-square bg-paper-dim overflow-hidden">
-          {product.images?.[0] ? (
+          {product.thumbnailUrl ? (
             <img
-              src={product.images[0].imageUrl}
+              src={product.thumbnailUrl}
               alt={product.title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />

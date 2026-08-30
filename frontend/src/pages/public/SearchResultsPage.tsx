@@ -65,7 +65,7 @@ export default function SearchResultsPage() {
                 return (
                   <div key={product.id} className="bg-white rounded-2xl border border-secondary-200 shadow-card overflow-hidden hover:shadow-card-hover transition-shadow group">
                     <Link to={`/products/${product.id}`} className="block relative aspect-square bg-secondary-100 overflow-hidden">
-                      {product.images?.[0] ? <img src={product.images[0].imageUrl} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" /> : <div className="w-full h-full flex items-center justify-center text-5xl">👗</div>}
+                      {product.thumbnailUrl ? <img src={product.thumbnailUrl} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" /> : <div className="w-full h-full flex items-center justify-center text-5xl">👗</div>}
                       {discountPct > 0 && <span className="absolute top-2 left-2 bg-danger-500 text-white text-2xs font-bold px-2 py-1 rounded-full">{discountPct}% OFF</span>}
                     </Link>
                     <div className="p-4">

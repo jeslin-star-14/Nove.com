@@ -24,7 +24,7 @@ export default function ProductListPage() {
   const { addItem } = useCart()
   const { page, size, totalPages, totalElements, setMeta, goToPage } = usePagination(12)
 
-  const { data, isLoading } = useProducts({ ...filters, page, size_per_page: size })
+  const { data, isLoading } = useProducts({ ...filters, page, size })
 
   React.useEffect(() => { if (data) setMeta(data.totalPages, data.totalElements) }, [data, setMeta])
 
@@ -80,8 +80,8 @@ export default function ProductListPage() {
                   return (
                     <div key={product.id} className="bg-white rounded-2xl border border-secondary-200 shadow-card overflow-hidden hover:shadow-card-hover transition-shadow group">
                       <Link to={`/products/${product.id}`} className="block relative aspect-square bg-secondary-100 overflow-hidden">
-                        {product.images?.[0] ? (
-                          <img src={product.images[0].imageUrl} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        {product.thumbnailUrl ? (
+                          <img src={product.thumbnailUrl} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-5xl">👗</div>
                         )}

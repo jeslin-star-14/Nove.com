@@ -130,6 +130,7 @@ com/nove/dto/response/ProductDetailResponse.class
 com/nove/repository/PaymentRepository.class
 com/nove/entity/ProductVariant$ProductVariantBuilder.class
 com/nove/service/UserService.class
+com/nove/controller/customer/CustomerWishlistController.class
 com/nove/security/filter/RateLimitingFilter.class
 com/nove/entity/enums/SubscriptionStatus.class
 com/nove/entity/SubscriptionPlan$SubscriptionPlanBuilder.class

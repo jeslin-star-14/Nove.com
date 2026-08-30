@@ -33,7 +33,7 @@ export function ProductList() {
     search: debouncedSearch,
     status: statusFilter ? (statusFilter as ProductStatus) : undefined,
     page,
-    size_per_page: Number(size),
+    size: Number(size),
   })
   const deleteMutation      = useDeleteProduct()
   const toggleMutation      = useToggleProductStatus()
@@ -46,7 +46,7 @@ export function ProductList() {
       render: (p) => (
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-secondary-100 shrink-0 overflow-hidden">
-            {p.images?.[0] ? <img src={p.images[0].imageUrl} alt={p.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-xl">👗</div>}
+            {p.thumbnailUrl ? <img src={p.thumbnailUrl} alt={p.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-xl">👗</div>}
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-secondary-900 truncate max-w-[180px]">{p.title}</p>
